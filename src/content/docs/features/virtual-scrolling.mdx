@@ -21,10 +21,13 @@ nodes.
 ## How it works
 
 The grid measures the scroll container, computes which row range is visible from
-the scroll offset and a fixed `rowHeight`, and renders just that window. A
-spacer preserves the full scroll height so the scrollbar behaves as if every row
-were present. As the offset changes, the same nodes are repositioned and
-repainted — no per-row create/destroy churn.
+the scroll offset and the configured `rowHeight`, and renders just that window.
+`rowHeight` needn't be one fixed value — pass an array of per-row heights, or
+use `rowHeightMode: 'fixed' | 'auto' | 'content-aware'` with a
+`VariableHeightProvider`, for variable-height rows. A spacer preserves the full
+scroll height so the scrollbar behaves as if every row were present. As the
+offset changes, the same nodes are repositioned and repainted — no per-row
+create/destroy churn.
 
 This is on by default; there is no flag to enable. It is available in every
 tier, in every version of ZenGrid.
@@ -35,10 +38,9 @@ tier, in every version of ZenGrid.
 interface GridOptions {
   /** Total number of rows. The grid never materializes them all. */
   rowCount: number;
-  /** Fixed row height in px, used to compute the visible window. */
-  rowHeight?: number;
-  /** Height of the scroll viewport in px. */
-  viewportHeight?: number;
+  /** Row height in px — one fixed number, or an array of per-row heights.
+   *  Required by the type; a missing value falls back to 30 at runtime. */
+  rowHeight: number | number[];
 }
 ```
 
@@ -90,8 +92,26 @@ export class GridComponent {
 </TabItem>
 </Tabs>
 
+## Measuring the rendered window
+
+The `scroll` event includes zero-based, inclusive `firstRow` and `lastRow`
+indices for the rendered window, including the buffer. `renderedNodes` counts
+active cell elements. It can change with the viewport width as well as height.
+
+```ts
+grid.on('scroll', ({ firstRow, lastRow, renderedNodes, scrollTop, scrollLeft }) => {
+  const renderedRows = lastRow - firstRow + 1
+  console.log(renderedRows, renderedNodes, scrollTop, scrollLeft)
+})
+```
+
+For native scroll events, `grid.scroll.getElement()` returns the scroll
+element or `null` before it mounts. `grid.getScrollElement()` is its alias.
+Try [Scrolling Performance](/features/performance/scrolling-performance/)
+to compare measurements with different row counts.
+
 ## Live demo
 
-Scroll the grid below — watch how only a small window of rows is ever in the DOM.
+Change the row height and the number of buffer rows, then jump through 50,000 sample records.
 
-<GridDemo label="1,000,000 rows · only ~30 in the DOM" />
+<GridDemo feature="scroll" />

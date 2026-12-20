@@ -1,266 +1,102 @@
-/* Docs-only stylesheet: brings Tailwind utilities + the brand token vocabulary
-   onto Starlight pages (which don't load the marketing site's global.css), then
-   bridges that palette onto Starlight's own `--sl-*` design tokens. */
-@import "tailwindcss";
+@import "./tokens.css";
 
-/* Map brand tokens to Tailwind utilities so the reused <Logo> / <Footer>
-   components render identically inside the docs. */
-@theme inline {
-  --font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-border-soft: var(--border-soft);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-faint: var(--faint);
-  --color-coral: var(--coral);
-  --color-coral-sh: var(--coral-sh);
-  --color-teal: var(--teal);
-}
-
-/* Brand palette + full Starlight token bridge. Duplicated (not imported) from
-   global.css on purpose so the marketing stylesheet stays untouched and the docs
-   remain self-contained.
-
-   Starlight derives every surface — `--sl-color-bg`, `-bg-nav`, `-bg-sidebar`,
-   `-bg-inline-code`, the hairlines and `--sl-color-text` — from its gray ramp
-   plus `black`/`white`/`accent`. Remapping that ramp to the brand's warm
-   neutrals is what actually makes the docs chrome match the marketing site;
-   setting the accent alone (as before) left every background and border default.
-
-   Dark is the `:root` default to mirror Starlight; light lives under
-   `[data-theme='light']`. Starlight's inline script sets `data-theme` before
-   paint, and it toggles the same attribute the marketing site uses, so the
-   reused <Logo>/<Footer> track the same theme. */
-:root,
-:root[data-theme="dark"] {
-  /* Brand tokens (dark) — consumed by the reused <Logo>/<Footer>. */
-  --bg: #1a1714;
-  --surface: #232019;
-  --surface-2: #2a261e;
-  --border: #34302a;
-  --border-soft: #2f2b24;
-  --ink: #f6f1e7;
-  --muted: #b3a998;
-  --faint: #8c8272;
-  --coral: #f2764e;
-  --coral-sh: #a34d2f;
-  --teal: #57b6a6;
-
-  /* Starlight gray ramp → warm brand neutrals (dark). gray-6 lifts the
-     nav/sidebar off the page bg; gray-5 is the hairline + inline-code chip. */
-  --sl-color-white: #f6f1e7;
-  --sl-color-gray-1: #ece7dc;
-  --sl-color-gray-2: #cfc7b8;
-  --sl-color-gray-3: #b3a998;
-  --sl-color-gray-4: #8c8272;
-  --sl-color-gray-5: #34302a;
-  --sl-color-gray-6: #232019;
-  --sl-color-black: #1a1714;
-
-  --sl-color-accent-low: #3a1e14;
-  --sl-color-accent: #f2764e;
-  --sl-color-accent-high: #f9c3ae;
-}
-
-:root[data-theme="light"] {
-  /* Brand tokens (light). */
-  --bg: #f8f5ef;
-  --surface: #ffffff;
-  --surface-2: #faf8f3;
-  --border: #e6e0d5;
-  --border-soft: #f0ece3;
-  --ink: #211d1a;
-  --muted: #6b6258;
-  --faint: #9a9184;
-  --coral: #f2764e;
-  --coral-sh: #d85a34;
-  --teal: #57b6a6;
-
-  /* Starlight gray ramp → warm brand neutrals (light). */
-  --sl-color-white: #211d1a;
-  --sl-color-gray-1: #2b2621;
-  --sl-color-gray-2: #322d27;
-  --sl-color-gray-3: #6b6258;
-  --sl-color-gray-4: #9a9184;
-  --sl-color-gray-5: #e6e0d5;
-  --sl-color-gray-6: #f0ece3;
-  --sl-color-black: #f8f5ef;
-
-  --sl-color-accent-low: #fce2d8;
-  --sl-color-accent: #d85a34;
-  --sl-color-accent-high: #6f2b16;
-}
-
-/* Fonts: body/UI = Instrument Sans, code = JetBrains Mono. Headings pick up the
-   marketing display face (Manrope) so titles read the same as the landing page. */
 :root {
-  --sl-font: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-}
+  --sl-font: var(--sans);
+  --sl-font-mono: var(--mono);
+  --sl-content-width: 64rem;
+  --sl-text-body: 1rem;
+  --sl-line-height: 1.65;
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--muted);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: var(--faint);
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--border-soft);
+  --sl-color-gray-7: var(--surface-2);
+  --sl-color-black: var(--bg);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-low: var(--selection);
+  --sl-color-accent-high: var(--accent-hover);
+  --sl-color-bg-nav: var(--surface);
+  --sl-color-bg-sidebar: var(--surface);
+  --sl-color-bg-inline-code: var(--surface-2);
+  --sl-color-hairline: var(--border);
+  --sl-color-text: var(--ink);
 
-/* ===========================================================================
-   Component polish — bring the marketing design system (design-ref/…/CLAUDE.md,
-   "ZenGrid Docs.dc.html") onto Starlight: Manrope display headings, chip-style
-   inline code, coral-accented sidebar, teal-bordered callouts, prev/next cards,
-   and pill controls. Colour comes from the token bridge above; this is shape,
-   type scale and spacing.
-   =========================================================================== */
-
-/* Display headings — Manrope 800, tight tracking, marketing type scale. */
-h1#_top,
-.sl-markdown-content h1 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  /* Older editable snippets reference these names directly. */
+  --coral: var(--accent);
+  --coral-sh: var(--error);
+  --teal-ink: var(--success);
+  --font-mono: var(--mono);
 }
-h1#_top { font-size: clamp(2.1rem, 1.6rem + 2vw, 2.6rem); }
-
-.sl-markdown-content h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  font-size: 1.5rem;
-  margin-top: 2.75rem;
+header.header { border-bottom:1px solid var(--border); }
+h1#_top, .sl-markdown-content :is(h1,h2,h3) {
+  font-weight:570;
+  line-height:1.15;
+  letter-spacing:-.028em;
+  color:var(--ink);
 }
-.sl-markdown-content h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  font-size: 1.2rem;
-}
-
-/* Lead paragraph under the title reads as a subtitle. */
-h1#_top + p,
-.sl-markdown-content > p:first-of-type {
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-/* Inline code → soft chip, not a heavy block. */
+h1#_top { font-size:clamp(2.15rem,4vw,3.35rem); }
+.sl-markdown-content h2 { font-size:1.7rem; }
+.sl-markdown-content h3 { font-size:1.28rem; }
+.sl-markdown-content > :is(p,ol,ul) { max-width:75ch; }
+.sl-markdown-content > p:first-of-type { font-size:1.1rem; color:var(--muted); }
 .sl-markdown-content :not(pre) > code {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  font-weight: 500;
-  background: var(--surface-2);
-  border: 1px solid var(--border-soft);
-  border-radius: 5px;
-  padding: 0.12em 0.42em;
-  color: var(--ink);
+  font:450 .85em var(--mono);
+  background:var(--surface-2);
+  border:1px solid var(--border-soft);
+  border-radius:4px;
+  padding:.12em .32em;
+  overflow-wrap:anywhere;
 }
-
-/* Sidebar — coral left-edge + surface fill on the active page, like the ref. */
-.sidebar-content a {
-  border-left: 2px solid transparent;
-  border-radius: 7px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.sidebar-content a:hover {
-  background: var(--surface-2);
-}
-.sidebar-content a[aria-current="page"] {
-  background: var(--surface);
-  border-left-color: var(--coral);
-  color: var(--coral);
-  font-weight: 600;
-}
-/* Group labels → mono eyebrow. */
-.sidebar-content .group-label span,
-.sidebar-content summary .group-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-
-/* Callouts / asides → surface card with a 3px accent edge + mono title. */
-.sl-markdown-content .starlight-aside {
-  border: 1px solid var(--border);
-  border-inline-start-width: 3px;
-  border-radius: 12px;
-  background: var(--surface);
-  padding: 1rem 1.15rem;
-}
-.sl-markdown-content .starlight-aside__title {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: lowercase;
-}
-.starlight-aside--tip { border-inline-start-color: var(--teal); }
-.starlight-aside--tip .starlight-aside__title { color: var(--teal); }
-.starlight-aside--note { border-inline-start-color: var(--coral); }
-.starlight-aside--note .starlight-aside__title { color: var(--coral-sh); }
-.starlight-aside--caution { border-inline-start-color: #c9962a; }
-.starlight-aside--caution .starlight-aside__title { color: #c9962a; }
-.starlight-aside--danger { border-inline-start-color: var(--coral-sh); }
-.starlight-aside--danger .starlight-aside__title { color: var(--coral-sh); }
-
-/* Prev/next pagination → rounded surface cards with a coral hover edge. */
-.pagination-links a {
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.pagination-links a:hover {
-  border-color: var(--coral);
-  transform: translateY(-2px);
-}
-
-/* Search trigger → pill control matching the marketing nav. */
-site-search button {
-  border-radius: 999px;
-}
-
-/* Heading anchor link — nudge it off the heading text so it doesn't crowd the
-   last word on hover. */
-.sl-markdown-content .sl-anchor-link {
-  margin-inline-start: 0.4em;
-  padding-inline: 0.15em;
-}
-
-/* Code copy button — Expressive Code hides it (opacity:0) until hover; force it
-   always-visible so it's discoverable, per the design ref. The chip background and
-   border/outline are dropped so the resting icon doesn't read as highlighted.
-   !important is needed to beat EC's own equal-specificity opacity rule. */
-.expressive-code .frame .copy button {
-  opacity: 1 !important;
-  border: none;
-  outline: none;
-}
-
-/* ---- Feature metadata badges (rendered by FeatureMeta.astro) ---- */
-.zg-feature-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.25rem;
-}
-
-/* ---- Cross-version "available in a newer version" search hint ---- */
+.sl-markdown-content .sl-anchor-link { margin-inline-start:.4em; padding-inline:.15em; }
+.sidebar-content :is(a,summary) { border-radius:4px; }
+.sidebar-content a:hover { background:var(--surface-2); }
+.sidebar-content a[aria-current="page"] { color:var(--accent); background:var(--selection); font-weight:580; }
+.sidebar-content summary .group-label { font-size:15px; font-weight:600; color:var(--ink); }
+.sl-markdown-content .starlight-aside__title { font-size:1rem; font-weight:600; }
+.pagination-links a { border-radius:5px; background:var(--surface); box-shadow:none; }
+.pagination-links a:hover, site-search button:hover { border-color:var(--accent); }
+site-search button { border-radius:6px; }
+.expressive-code .frame .copy button { opacity:1 !important; }
+.zg-feature-meta { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.25rem; }
 .zg-version-hint {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  background-color: var(--sl-color-accent-low);
-  border: 1px solid var(--sl-color-accent);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-  line-height: 1.4;
+  display:flex;
+  gap:.75rem;
+  align-items:flex-start;
+  background:var(--selection);
+  border-radius:5px;
+  padding:.75rem 1rem;
+  margin-bottom:1rem;
+  font-size:.9rem;
+  line-height:1.4;
 }
-.zg-version-hint strong { color: var(--sl-color-white); }
-.zg-version-hint a { font-weight: 600; }
-.zg-version-hint ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.zg-version-hint a { font-weight:600; }
+.zg-version-hint ul { margin:.35rem 0 0; padding-left:1.1rem; }
+.sl-markdown-content .starlight-aside {
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:5px;
+}
+.sl-markdown-content .starlight-aside__title { color:var(--accent); }
+.sl-markdown-content .starlight-aside--caution .starlight-aside__title { color:var(--warning); }
+.sl-markdown-content .starlight-aside--danger .starlight-aside__title { color:var(--error); }
+:is(.zg-matrix,.zg-feature-meta) .sl-badge {
+  font:500 14px/1.4 var(--sans);
+  color:var(--muted);
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  padding:.15rem .5rem;
+  border-radius:4px;
+  white-space:nowrap;
+}
+:is(.zg-matrix,.zg-feature-meta) .sl-badge.caution { color:var(--accent); background:var(--selection); }
+.zg-feature-meta .sl-badge.danger { color:var(--error); }
+.expressive-code .frame { box-shadow:none; }
+/* Keep the copy action outside the scrollable code, even on narrow screens. */
+.expressive-code .frame:has(.copy) {
+  background:#111928;
+  border-radius:6px;
+}
+.expressive-code .frame:has(.copy) pre { width:calc(100% - 3.5rem); }

@@ -5,16 +5,22 @@ description: How a cell resolves the value it displays.
 
 ## Introduction
 
-A cell's value comes from its column's `field` — the key the column reads from
-each row record. Renderers receive that resolved value on their params as
-`value`, which is what they turn into DOM.
+A cell's value is resolved **positionally**: row data is an array of arrays, and
+each column reads the value at its own slot (`dataIndex`) in the row. Renderers
+receive that resolved value on their params as `value`, which is what they turn
+into DOM. The column's `field` is just a label — used by `valueGetter` params
+and filters — never a key into the row record.
 
 ```ts
+// rows are arrays: [name, revenue]
 const columns = [
-  { field: 'name', header: 'Name' },     // reads row.name
-  { field: 'revenue', header: 'Revenue' } // reads row.revenue
+  { field: 'name', header: 'Name' },      // reads the value at its dataIndex slot
+  { field: 'revenue', header: 'Revenue' } // (row[0], row[1], … in column order)
 ];
 ```
+
+For a computed value instead of a stored slot, use the column's `valueGetter` —
+the declarative hook for deriving values.
 
 A custom renderer sees the value like this:
 

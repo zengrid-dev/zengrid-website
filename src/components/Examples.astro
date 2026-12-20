@@ -1,0 +1,76 @@
+---
+import Icon from "./Icon.astro";
+import DemoPlayground from "./docs/DemoPlayground.astro";
+import { links } from "../config/site";
+import type { DemoVariant } from "./docs/playground/engine";
+
+const variants: DemoVariant[] = [
+  {
+    id:"window", label:"Scrolling",
+    hint:"Change rowHeight to fit more rows in the viewport. Jump between rows to try the new density.",
+    code:`const grid = new Zengrid(mount, {
+  rowCount: rows.length,
+  rowHeight: 38,
+  overscanRows: 5,
+  columns: [
+    { field: 'name', header: 'Name', width: 186 },
+    { field: 'role', header: 'Role', width: Math.max(170, mount.clientWidth - 316) },
+    { field: 'region', header: 'Region', width: 130 }
+  ]
+})
+grid.setData(rows)`,
+    controls:[
+      {label:"First row", action:"grid.scroll.toCell(0, 0)"},
+      {label:"Row 25,000", action:"grid.scroll.toCell(24999, 0)"},
+      {label:"Last row", action:"grid.scroll.toCell(rows.length - 1, 0)"},
+    ],
+  },
+  {
+    id:"sorting", label:"Multi-sort",
+    hint:"This orders customers by region, then revenue. Change a direction or swap the sort priorities.",
+    code:`const grid = new Zengrid(mount, {
+  rowCount: rows.length,
+  rowHeight: 42,
+  columns: [
+    { field: 'region', header: 'Region', width: 130, sortable: true },
+    { field: 'name', header: 'Customer', width: 180, sortable: true },
+    { field: 'revenue', header: 'Revenue', width: 160, sortable: true, renderer: currency }
+  ]
+})
+grid.setData(rows.map(r => [r[2], r[0], r[3]]))
+grid.sort.apply([
+  { column: 0, direction: 'asc', sortIndex: 0 },
+  { column: 2, direction: 'desc', sortIndex: 1 }
+])`,
+    controls:[{label:"Clear sort", action:"grid.sort.clear()"}],
+  },
+  {
+    id:"editing", label:"Editing",
+    hint:"Click a name to edit it. Set singleClick to false to require a double-click.",
+    code:`const grid = new Zengrid(mount, {
+  rowCount: rows.length,
+  rowHeight: 44,
+  editing: { singleClick: true },
+  columns: [
+    { field: 'name', header: 'Name', width: 200,
+      editable: true, editor: 'text' },
+    { field: 'role', header: 'Role', width: 180,
+      editable: true, editor: 'text' }
+  ]
+})
+grid.setData(rows.map(r => r.slice(0, 2)))`,
+    controls:[{label:"Edit first name", action:"grid.scroll.toCell(0, 0); grid.editing.startEdit({row:0, col:0})"}],
+  },
+];
+---
+<section class="section" id="features" aria-labelledby="examples-heading">
+  <div class="section-heading">
+    <h2 id="examples-heading">Explore examples</h2>
+    <a class="text-link" href={links.docs}>Setup guide <Icon name="right" /></a>
+  </div>
+  <p>Change the grid options in the editor to see how they affect 50,000 sample rows. Use plain TypeScript or integrate ZenGrid with Angular.</p>
+  <DemoPlayground variants={variants} height={410} />
+</section>
+<style>
+  p { color:var(--muted); max-width:68ch; margin-top:-.75rem; font-size:17px; }
+</style>

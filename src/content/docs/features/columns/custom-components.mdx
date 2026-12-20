@@ -27,7 +27,7 @@ interface CellRenderer {
   /** Update an existing element when the value changes (hot path — keep it cheap). */
   update(element: HTMLElement, params: RenderParams): void;
   /** Cleanup before the element returns to the pool. */
-  destroy?(element: HTMLElement): void;
+  destroy(element: HTMLElement): void;
 }
 ```
 
@@ -44,6 +44,10 @@ const statusPill: CellRenderer = {
   update(el, params) {
     el.textContent = String(params.value);
     el.dataset.tone = params.value === 'Active' ? 'ok' : 'muted';
+  },
+  destroy(el) {
+    el.textContent = '';
+    delete el.dataset.tone;
   },
 };
 
@@ -73,4 +77,6 @@ to `'custom'` — see [Headers](/features/columns/column-headers/).
 
 ## Live demo
 
-<GridDemo label="Custom cell components" />
+Switch between a meter and a text renderer, then edit the rendering method to change how revenue appears.
+
+<GridDemo feature="renderers" />

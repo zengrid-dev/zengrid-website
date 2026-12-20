@@ -1,8 +1,39 @@
 ---
-title: Provided Overlays
-description: Provided Overlays — planned for a future ZenGrid release.
+title: Loading States
+description: Configure loading indicators and overlays for server-side requests.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
+import { loadingExamples } from '../../../../components/docs/playground/request-examples';
 
-<ComingSoon feature="Provided Overlays" />
+<FeatureMeta tier="community" />
+
+When a [server-side request](/features/server-side/row-models/) is in flight,
+the grid displays the indicator configured in `loading`. Select a template
+and choose **Reload** to see it again. The simulated response takes 900 ms.
+
+Set `showOverlay` to dim the grid and `overlayOpacity` to control the strength
+from 0 to 1. Change `position` to `'top'`, `'center'` or `'bottom'`. Edit
+`message` to describe the request. `minDisplayTime` keeps a fast response
+from making the indicator flash. Set `enabled: false` to hide it entirely.
+
+<DemoPlayground variants={loadingExamples} />
+
+## Include the indicator styles
+
+Import the loading stylesheet after the base grid stylesheet to style the
+built-in spinners, overlay and skeleton rows.
+
+```js
+import '@zengrid/core/dist/styles.css'
+import '@zengrid/core/styles/features/loading/loading.styles.css'
+```
+
+## Custom content
+
+A `customTemplate` function receives the loading state and returns an
+HTML element. Use the **Custom** example to change the text or styling.
+Listen to `loading:start` and `loading:end` to update a separate status
+display in your application.

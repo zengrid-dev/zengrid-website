@@ -17,6 +17,15 @@ A column definition (`ColumnDef`) describes one column: which field it reads, ho
 its header looks, how wide it is, how it renders and edits, and which interactions
 are allowed. You pass an array of them as the `columns` option.
 
+An explicit `width` takes precedence over `colWidth`. A number sets the
+fallback for all columns. An array supplies it by column position. For
+example, with `colWidth: [80, 220, 140]`, a middle column with `width: 300`
+gives final widths of 80, 300 and 140 pixels.
+
+Use `align` to position both the header and the cells. It accepts `'left'`,
+`'center'` and `'right'` and takes precedence over a renderer's default
+alignment. Try the [text formatting examples](/features/cells/text-formatting/).
+
 ## Types
 
 ```ts
@@ -59,9 +68,10 @@ interface ColumnDef {
 
 :::note
 `affectsRowHeight` still exists but is **deprecated** — use `autoHeight` instead.
-There is no `pin`, `hidden`, or `valueGetter` field on `ColumnDef` today; see
-[Pinning](/features/columns/column-pinning/), [State](/features/columns/column-state/),
-and [Calculated Columns](/features/columns/calculated-columns/) for the current status.
+`valueGetter` is available as the declarative hook for computed values — see
+[Calculated Columns](/features/columns/calculated-columns/). There is no `pin`
+field — use `pinned` (see [Pinning](/features/columns/column-pinning/)) — and no
+`hidden` field; see [State](/features/columns/column-state/) for the current status.
 :::
 
 ## Code
@@ -106,4 +116,6 @@ grid.updateAllHeaders(); // refresh every header
 
 ## Live demo
 
-<GridDemo label="Column definitions" />
+Switch between a directory and a sales report. Edit the column widths, labels and alignment in each definition.
+
+<GridDemo feature="definitions" />

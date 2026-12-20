@@ -1,28 +1,6 @@
-/**
- * Configuration + data generator for the live ZenGrid demo under
- * "Kick the tires." Kept framework-agnostic so it can run in the client
- * bundle. The row count is intentionally far larger than anything that could
- * fit in the DOM — that's the whole point of the virtualized grid.
- */
-import type { ZenGridTheme } from "@zengrid/enterprise";
+import type { ZenGridTheme } from "@zengrid/core";
 
 export const DEMO_ROW_COUNT = 100_000;
-
-export const demoRowHeight = 46;
-export const demoHeaderHeight = 44;
-export const demoViewportHeight = 440;
-
-/** Column order matches the positional columns of each generated row. */
-export const demoColumns = [
-  { field: "name", header: "Name", type: "text" },
-  { field: "role", header: "Role", type: "text" },
-  { field: "region", header: "Region", type: "text" },
-  { field: "revenue", header: "Revenue", type: "currency" },
-  { field: "mrr", header: "MRR", type: "currency" },
-  { field: "status", header: "Status", type: "status" },
-] as const;
-
-export const demoColWidths = [280, 220, 170, 170, 150, 150];
 
 export const demoRowCountLabel = DEMO_ROW_COUNT.toLocaleString("en-US");
 
@@ -36,8 +14,8 @@ export const demoRowCountLabel = DEMO_ROW_COUNT.toLocaleString("en-US");
 export function zenGridTheme(mode: "light" | "dark"): ZenGridTheme {
   const scrollbar =
     mode === "dark"
-      ? { thumb: "rgba(246, 241, 231, 0.20)", thumbHover: "rgba(246, 241, 231, 0.34)" }
-      : { thumb: "rgba(33, 29, 26, 0.22)", thumbHover: "rgba(33, 29, 26, 0.38)" };
+      ? { thumb: "rgba(177, 198, 247, 0.20)", thumbHover: "rgba(177, 198, 247, 0.34)" }
+      : { thumb: "rgba(46, 65, 103, 0.22)", thumbHover: "rgba(46, 65, 103, 0.38)" };
 
   return {
     name: mode === "dark" ? "ZenGrid Dark" : "ZenGrid Light",
@@ -48,50 +26,49 @@ export function zenGridTheme(mode: "light" | "dark"): ZenGridTheme {
         primary: "var(--surface)",
         secondary: "var(--surface-2)",
         hover: "var(--border-soft)",
-        selected: "rgba(242, 118, 78, 0.12)",
+        selected: "var(--selection)",
         active: "var(--surface)",
         editing: "var(--surface)",
         disabled: "var(--surface-2)",
       },
       border: {
         default: "var(--border-soft)",
-        active: "var(--coral)",
-        selected: "var(--coral)",
-        editing: "var(--teal)",
-        focus: "var(--coral)",
+        active: "var(--accent)",
+        selected: "var(--accent)",
+        editing: "var(--accent)",
+        focus: "var(--accent)",
       },
       text: {
         primary: "var(--ink)",
         secondary: "var(--muted)",
         disabled: "var(--faint)",
-        negative: "var(--coral-sh)",
-        link: "var(--coral)",
+        negative: "var(--error)",
+        link: "var(--accent)",
       },
       state: {
         success: "var(--pill-active-ink)",
         warning: "var(--pill-trial-ink)",
         error: "var(--pill-churned-ink)",
-        info: "var(--teal-ink)",
+        info: "var(--accent)",
       },
       scrollbar,
     },
     typography: {
-      fontFamily:
-        '"Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif',
+      fontFamily: "var(--sans)",
       fontSize: "14px",
       lineHeight: 1.5,
       fontWeight: { normal: 400, medium: 500, semibold: 600, bold: 700 },
     },
     spacing: {
-      cellPaddingX: "18px",
+      cellPaddingX: "14px",
       cellPaddingY: "0",
-      headerPadding: "18px",
+      headerPadding: "14px",
     },
     borders: { width: "1px", radius: "0px" },
     shadows: {
-      sm: "0 1px 2px rgba(33, 32, 28, 0.06)",
-      md: "0 4px 12px -4px rgba(33, 32, 28, 0.14)",
-      lg: "0 14px 40px -18px rgba(33, 32, 28, 0.30)",
+      sm: "0 1px 2px rgba(17, 31, 58, 0.06)",
+      md: "0 4px 12px -4px rgba(17, 31, 58, 0.14)",
+      lg: "0 14px 40px -14px rgba(17, 31, 58, 0.30)",
     },
     transitions: { fast: "0.1s ease", normal: "0.2s ease", slow: "0.3s ease" },
   };

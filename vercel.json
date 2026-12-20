@@ -63,7 +63,7 @@
     {"source":"/docs/rendering/cell-renderers/","destination":"/features/cells/cell-components/","permanent":true},
     {"source":"/docs/rendering/custom-renderers/","destination":"/features/cells/cell-components/","permanent":true},
     {"source":"/docs/rendering/header-renderers/","destination":"/features/columns/column-headers/","permanent":true},
-    {"source":"/docs/rendering/theming/","destination":"/getting-started/","permanent":true},
+    {"source":"/docs/rendering/theming/","destination":"/rendering/theming/","permanent":true},
     {"source":"/docs/user-guide/","destination":"/getting-started/","permanent":true},
     {"source":"/docs/user-guide/grid-basics/","destination":"/getting-started/","permanent":true},
     {"source":"/docs/user-guide/loading-data/","destination":"/features/rows/row-data/","permanent":true},

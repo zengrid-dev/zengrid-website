@@ -28,8 +28,12 @@ grid.selection.clear();
 :::note[Source coordinates]
 Every method takes and returns **source** coordinates — a row's original data
 index and a column's `dataIndex` — so a selection survives sort, filter, and
-column reordering. Convert on-screen positions with `grid.rows.toSourceIndex` /
-`toDisplayedIndex`.
+column reordering. That includes the active cell: `getActive()` reports source
+coordinates even for a cell the user clicked on a sorted grid, and `setActive()`
+expects the same. Convert on-screen positions with `grid.rows.toSourceIndex` /
+`toDisplayedIndex`. One more sort/filter nuance: a shift-selected run that is
+contiguous **on screen** can be stored as several ranges — one per contiguous
+source run — so always iterate `getRanges()` rather than assuming a single span.
 :::
 
 ## Reading the selection

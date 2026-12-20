@@ -24,7 +24,10 @@ const columns = [
 ```
 
 `editable: true` makes the column writable; `editor` picks which editor opens.
-A column with `editable: false` (or no `editor`) is read-only.
+A column with `editable: false` (or no `editor`) never opens an editor from the
+interactive triggers below. Programmatic `grid.editing.startEdit` is looser: it
+only vetoes an explicit `editable: false`, and falls back to a default editor
+chosen by the cell's value type when `editor` isn't set.
 
 ## Starting and stopping an edit
 

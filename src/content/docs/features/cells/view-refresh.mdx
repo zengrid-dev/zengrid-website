@@ -20,7 +20,7 @@ Every method below lives on the grid instance.
 |--------|----------|----------|
 | `updateCells(cells)` | Just the listed cells | A few known cells changed. |
 | `refresh()` | All visible cells | Many values changed; you don't want to track which. |
-| `clearCache()` | Drops cached render output, then repaints | A renderer's *output* logic changed, not just the value. |
+| `clearCache()` | Drops cached render output only — call `refresh()` after it to repaint | A renderer's *output* logic changed, not just the value. |
 | `render()` | Full (re)paint | First mount, or after a structural change. Idempotent. |
 | `updateOptions(opts)` | Applies option changes, then refreshes | You changed grid options at runtime. |
 
@@ -29,7 +29,7 @@ interface CellRef { row: number; col: number }
 
 grid.updateCells([{ row: 0, col: 3 }, { row: 2, col: 3 }]); // two cells
 grid.refresh();       // every visible cell
-grid.clearCache();    // forget cached output, then repaint
+grid.clearCache();    // forget cached output — then call grid.refresh() to repaint
 ```
 
 ### Targeted vs. full
@@ -102,7 +102,7 @@ mount.__ticker = setInterval(() => {
 }, 700);
 `;
 
-<Playground code={code} view="split" height={440} />
+<Playground hint="Change the update interval and watch the refreshed cells." code={code} view="split" height={440} />
 
 ## Next
 

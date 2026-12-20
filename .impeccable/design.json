@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T10:56:58.520Z",
+  "title": "Design System: ZenGrid",
+  "extensions": {
+    "colorMeta": {
+      "bg": {"role":"neutral","displayName":"Page","canonical":"#ffffff","tonalRamp":["oklch(15% 0.0000 0)","oklch(26% 0.0000 0)","oklch(38% 0.0000 0)","oklch(49% 0.0000 0)","oklch(61% 0.0000 0)","oklch(72% 0.0000 0)","oklch(84% 0.0000 0)","oklch(95% 0.0000 0)"]},
+      "surface": {"role":"neutral","displayName":"Surface","canonical":"#ffffff","tonalRamp":["oklch(15% 0.0000 0)","oklch(26% 0.0000 0)","oklch(38% 0.0000 0)","oklch(49% 0.0000 0)","oklch(61% 0.0000 0)","oklch(72% 0.0000 0)","oklch(84% 0.0000 0)","oklch(95% 0.0000 0)"]},
+      "surface-2": {"role":"neutral","displayName":"Header wash","canonical":"#f5f7fa","tonalRamp":["oklch(15% 0.0011 258.3)","oklch(26% 0.0023 258.3)","oklch(38% 0.0034 258.3)","oklch(49% 0.0045 258.3)","oklch(61% 0.0037 258.3)","oklch(72% 0.0025 258.3)","oklch(84% 0.0015 258.3)","oklch(95% 0.0004 258.3)"]},
+      "ink": {"role":"neutral","displayName":"Ink","canonical":"#101726","tonalRamp":["oklch(15% 0.0080 264.6)","oklch(26% 0.0160 264.6)","oklch(38% 0.0239 264.6)","oklch(49% 0.0319 264.6)","oklch(61% 0.0262 264.6)","oklch(72% 0.0176 264.6)","oklch(84% 0.0102 264.6)","oklch(95% 0.0029 264.6)"]},
+      "muted": {"role":"neutral","displayName":"Muted text","canonical":"#49556a","tonalRamp":["oklch(15% 0.0095 261.6)","oklch(26% 0.0189 261.6)","oklch(38% 0.0284 261.6)","oklch(49% 0.0378 261.6)","oklch(61% 0.0310 261.6)","oklch(72% 0.0208 261.6)","oklch(84% 0.0121 261.6)","oklch(95% 0.0034 261.6)"]},
+      "faint": {"role":"neutral","displayName":"Scale labels","canonical":"#606d82","tonalRamp":["oklch(15% 0.0092 260.0)","oklch(26% 0.0183 260.0)","oklch(38% 0.0275 260.0)","oklch(49% 0.0367 260.0)","oklch(61% 0.0301 260.0)","oklch(72% 0.0202 260.0)","oklch(84% 0.0117 260.0)","oklch(95% 0.0033 260.0)"]},
+      "border": {"role":"neutral","displayName":"Border","canonical":"#d3dae5","tonalRamp":["oklch(15% 0.0042 259.4)","oklch(26% 0.0085 259.4)","oklch(38% 0.0127 259.4)","oklch(49% 0.0169 259.4)","oklch(61% 0.0139 259.4)","oklch(72% 0.0093 259.4)","oklch(84% 0.0054 259.4)","oklch(95% 0.0015 259.4)"]},
+      "border-soft": {"role":"neutral","displayName":"Cell divider","canonical":"#e5e9f0","tonalRamp":["oklch(15% 0.0026 261.8)","oklch(26% 0.0052 261.8)","oklch(38% 0.0078 261.8)","oklch(49% 0.0104 261.8)","oklch(61% 0.0085 261.8)","oklch(72% 0.0057 261.8)","oklch(84% 0.0033 261.8)","oklch(95% 0.0009 261.8)"]},
+      "accent": {"role":"primary","displayName":"Cobalt","canonical":"#1b4bf6","tonalRamp":["oklch(15% 0.0642 265.0)","oklch(26% 0.1284 265.0)","oklch(38% 0.1926 265.0)","oklch(49% 0.2568 265.0)","oklch(61% 0.2106 265.0)","oklch(72% 0.1412 265.0)","oklch(84% 0.0822 265.0)","oklch(95% 0.0231 265.0)"]},
+      "accent-hover": {"role":"primary","displayName":"Action hover","canonical":"#1138c5","tonalRamp":["oklch(15% 0.0550 264.9)","oklch(26% 0.1100 264.9)","oklch(38% 0.1650 264.9)","oklch(49% 0.2200 264.9)","oklch(61% 0.1804 264.9)","oklch(72% 0.1210 264.9)","oklch(84% 0.0704 264.9)","oklch(95% 0.0198 264.9)"]},
+      "action": {"role":"primary","displayName":"Action fill","canonical":"#1b4bf6","tonalRamp":["oklch(15% 0.0642 265.0)","oklch(26% 0.1284 265.0)","oklch(38% 0.1926 265.0)","oklch(49% 0.2568 265.0)","oklch(61% 0.2106 265.0)","oklch(72% 0.1412 265.0)","oklch(84% 0.0822 265.0)","oklch(95% 0.0231 265.0)"]},
+      "on-action": {"role":"primary","displayName":"Action text","canonical":"#ffffff","tonalRamp":["oklch(15% 0.0000 0)","oklch(26% 0.0000 0)","oklch(38% 0.0000 0)","oklch(49% 0.0000 0)","oklch(61% 0.0000 0)","oklch(72% 0.0000 0)","oklch(84% 0.0000 0)","oklch(95% 0.0000 0)"]},
+      "selection": {"role":"primary","displayName":"Selection","canonical":"#e9efff","tonalRamp":["oklch(15% 0.0056 269.4)","oklch(26% 0.0112 269.4)","oklch(38% 0.0169 269.4)","oklch(49% 0.0225 269.4)","oklch(61% 0.0184 269.4)","oklch(72% 0.0124 269.4)","oklch(84% 0.0072 269.4)","oklch(95% 0.0020 269.4)"]},
+      "plot": {"role":"primary","displayName":"Contour blue","canonical":"#194cfe","tonalRamp":["oklch(15% 0.0663 264.8)","oklch(26% 0.1327 264.8)","oklch(38% 0.1990 264.8)","oklch(49% 0.2653 264.8)","oklch(61% 0.2176 264.8)","oklch(72% 0.1459 264.8)","oklch(84% 0.0849 264.8)","oklch(95% 0.0239 264.8)"]},
+      "success": {"role":"semantic","displayName":"Success","canonical":"#08754d","tonalRamp":["oklch(15% 0.0273 160.5)","oklch(26% 0.0547 160.5)","oklch(38% 0.0820 160.5)","oklch(49% 0.1093 160.5)","oklch(61% 0.0896 160.5)","oklch(72% 0.0601 160.5)","oklch(84% 0.0350 160.5)","oklch(95% 0.0098 160.5)"]},
+      "warning": {"role":"semantic","displayName":"Warning","canonical":"#955400","tonalRamp":["oklch(15% 0.0294 62.0)","oklch(26% 0.0588 62.0)","oklch(38% 0.0883 62.0)","oklch(49% 0.1177 62.0)","oklch(61% 0.0965 62.0)","oklch(72% 0.0647 62.0)","oklch(84% 0.0377 62.0)","oklch(95% 0.0106 62.0)"]},
+      "error": {"role":"semantic","displayName":"Error","canonical":"#b42f39","tonalRamp":["oklch(15% 0.0422 21.6)","oklch(26% 0.0845 21.6)","oklch(38% 0.1267 21.6)","oklch(49% 0.1690 21.6)","oklch(61% 0.1385 21.6)","oklch(72% 0.0929 21.6)","oklch(84% 0.0541 21.6)","oklch(95% 0.0152 21.6)"]}
+    },
+    "typographyMeta": {
+      "display": {"displayName":"Display","purpose":"Homepage heading"},
+      "headline": {"displayName":"Headline","purpose":"Sections"},
+      "title": {"displayName":"Title","purpose":"Subsections"},
+      "body": {"displayName":"Body","purpose":"General prose"},
+      "label": {"displayName":"Label","purpose":"Playground controls"},
+      "scale": {"displayName":"Scale","purpose":"Row ruler"},
+      "editor": {"displayName":"Editor","purpose":"Editable code"}
+    },
+    "shadows": [
+      {"name":"sm","value":"0 1px 2px rgba(17, 31, 58, 0.06)","purpose":"Small grid theme shadow"},
+      {"name":"md","value":"0 4px 12px -4px rgba(17, 31, 58, 0.14)","purpose":"Medium grid theme shadow"},
+      {"name":"lg","value":"0 14px 40px -14px rgba(17, 31, 58, 0.30)","purpose":"Large grid theme shadow"}
+    ],
+    "motion": [
+      {"name":"actions","value":"0.16s ease","purpose":"Change text, border and background colors."},
+      {"name":"position","value":"0.2s ease-out","purpose":"Extend the guide on hover or focus."},
+      {"name":"reduced-motion","value":"0.01ms","purpose":"Shorten animations and transitions when requested."}
+    ],
+    "breakpoints": [
+      {"name":"pricing","value":"1030px"},
+      {"name":"metric-icons","value":"950px"},
+      {"name":"actions","value":"920px"},
+      {"name":"navigation","value":"790px"},
+      {"name":"grid-toolbar","value":"785px"},
+      {"name":"intro","value":"760px"},
+      {"name":"grid-cells","value":"550px"},
+      {"name":"metrics","value":"480px"},
+      {"name":"playground-container","value":"760px"},
+      {"name":"playground-actions-container","value":"475px"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Start setup from the homepage.",
+      "html": "<a class=\"ds-btn\" href=\"/getting-started/\">Get started <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:.65em;min-height:46px;padding:.6rem 1.18rem;border:1px solid transparent;border-radius:6px;font:550 1rem/1.55 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);text-decoration:none;cursor:pointer;transition:color .16s,background-color .16s,border-color .16s}.ds-btn:disabled{cursor:wait;opacity:.65}.ds-btn{color:var(--on-action,#ffffff);background:var(--action,#1b4bf6)}.ds-btn:is(:hover,:active){background:var(--accent-hover,#1138c5)}.ds-btn:focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:3px}"
+    },
+    {
+      "name": "Install command",
+      "kind": "button",
+      "refersTo": "control",
+      "description": "Copy a package command.",
+      "html": "<button type=\"button\" class=\"ds-btn\" aria-label=\"Copy npm install command\">npm i @zengrid/core<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M9 9h11v12H9z M15 6V3H4v12h2\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:.65em;min-height:46px;padding:.6rem 1.18rem;border:1px solid transparent;border-radius:6px;font:550 1rem/1.55 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);text-decoration:none;cursor:pointer;transition:color .16s,background-color .16s,border-color .16s}.ds-btn:disabled{cursor:wait;opacity:.65}.ds-btn{padding-inline:1rem;gap:1.2rem;background:var(--surface,#ffffff);color:var(--ink,#101726);border-color:var(--border,#d3dae5);font:440 .89rem/1.55 var(--mono,Geist Mono Variable, ui-monospace, monospace)}.ds-btn svg{color:var(--muted,#49556a)}.ds-btn:is(:hover,:active){color:var(--accent,#1b4bf6);border-color:var(--accent,#1b4bf6)}.ds-btn:focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:3px}"
+    },
+    {
+      "name": "Run",
+      "kind": "button",
+      "refersTo": "run",
+      "description": "Apply the current code in the playground.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Run</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:.65em;min-height:46px;padding:.6rem 1.18rem;border:1px solid transparent;border-radius:6px;font:550 1rem/1.55 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);text-decoration:none;cursor:pointer;transition:color .16s,background-color .16s,border-color .16s}.ds-btn:disabled{cursor:wait;opacity:.65}.ds-btn{color:var(--on-action,#ffffff);background:var(--action,#1b4bf6)}.ds-btn:is(:hover,:active){background:var(--accent-hover,#1138c5)}.ds-btn{min-height:36px;font:530 14px/1.4 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);border-radius:4px;padding:.35rem 1rem}.ds-btn:focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:-2px}"
+    },
+    {
+      "name": "Site navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Highlight the current destination.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"/#features\">Examples</a><a href=\"/#pricing\">Pricing</a><a href=\"/enterprise/\" aria-current=\"page\">Enterprise</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:clamp(1.25rem,2.6vw,2.25rem);flex-wrap:wrap;min-height:78px;border-bottom:1px solid var(--border-soft,#e5e9f0);font:510 15px/1.55 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif)}.ds-nav a{color:var(--ink,#101726);text-decoration:none;transition:color .16s}.ds-nav a:is([aria-current],:hover,:active){color:var(--accent,#1b4bf6)}.ds-nav a:focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:3px}"
+    },
+    {
+      "name": "Jump to row",
+      "kind": "input",
+      "refersTo": "jump-input",
+      "description": "Enter a row number with optional thousands separators.",
+      "html": "<label class=\"ds-jump\">Jump to row<span><input inputmode=\"numeric\" value=\"90,000\" required><button type=\"button\" aria-label=\"Jump to row\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M20 5v9H4m5-5-5 5 5 5\"/></svg></button></span></label>",
+      "css": ".ds-jump,.ds-jump span,.ds-jump button{display:inline-flex;align-items:center}.ds-jump{font:500 14px/1.55 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);color:var(--ink,#101726);gap:.75rem}.ds-jump span{border:1px solid var(--border,#d3dae5);border-radius:5px;background:var(--surface,#ffffff)}.ds-jump input{font:inherit;font-variant-numeric:tabular-nums;box-sizing:border-box;color:inherit;caret-color:var(--accent,#1b4bf6);border:none;width:5.3rem;background:transparent;padding:.38rem .7rem}.ds-jump button{cursor:pointer;color:var(--accent,#1b4bf6);border:none;border-left:1px solid var(--border,#d3dae5);padding:.45rem .65rem;background:transparent}.ds-jump button:is(:hover,:active){background:var(--selection,#e9efff)}.ds-jump :is(input,button):focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:3px}"
+    },
+    {
+      "name": "Example variants",
+      "kind": "custom",
+      "refersTo": "variant",
+      "description": "Mark the current example and provide sibling choices.",
+      "html": "<div class=\"ds-tabs\" role=\"group\" aria-label=\"Example variant\"><button aria-pressed=\"true\">Scrolling</button><button aria-pressed=\"false\">Multi-sort</button><button aria-pressed=\"false\">Editing</button></div>",
+      "css": ".ds-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:.25rem .9rem 0;background:var(--surface,#ffffff);border-bottom:1px solid var(--border,#d3dae5)}.ds-tabs button{cursor:pointer;padding:.65rem .85rem;background:transparent;font:530 14px/1.4 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);color:var(--muted,#49556a);border:1px solid transparent}.ds-tabs button[aria-pressed=true]{color:var(--accent,#1b4bf6);border-bottom:2px solid}.ds-tabs button:is(:hover,:active){color:var(--accent,#1b4bf6);background:var(--selection,#e9efff)}.ds-tabs button:focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:-2px}"
+    },
+    {
+      "name": "Feature badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Label the tier for a documented feature.",
+      "html": "<span class=\"ds-badge\">Community</span>",
+      "css": ".ds-badge{display:inline-block;font:500 14px/1.4 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);color:var(--muted,#49556a);background:var(--surface-2,#f5f7fa);border:1px solid var(--border,#d3dae5);padding:.15rem .5rem;border-radius:4px;white-space:nowrap}"
+    },
+    {
+      "name": "Customer grid",
+      "kind": "custom",
+      "refersTo": "grid",
+      "description": "Align IDs, editable names and currency in the customer sample.",
+      "html": "<div class=\"ds-grid\"><table><thead><tr><th>ID</th><th>Customer</th><th>Revenue</th></tr></thead><tbody><tr><td>00001</td><td tabindex=\"0\">Elena Park</td><td>$124,800</td></tr><tr><td>00002</td><td tabindex=\"0\">James Wilson</td><td>$89,157</td></tr></tbody></table></div>",
+      "css": ".ds-grid{background:var(--surface,#ffffff);color:var(--ink,#101726);border:1px solid var(--border,#d3dae5);border-radius:9px;overflow:auto}.ds-grid table{width:100%;border-collapse:collapse;font:400 15px/1.5 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);font-variant-numeric:tabular-nums;text-align:left}.ds-grid th,.ds-grid td{box-sizing:border-box;height:46px;padding:0 15px;border:1px solid var(--border-soft,#e5e9f0)}.ds-grid th{font:550 14px/1.5 var(--sans,Archivo Variable, ui-sans-serif, system-ui, sans-serif);height:44px;background:var(--surface-2,#f5f7fa);color:var(--muted,#49556a);text-align:left}.ds-grid td:first-child{color:var(--faint,#606d82);font:13px var(--mono,Geist Mono Variable, ui-monospace, monospace)}.ds-grid td:nth-child(2){font-weight:530}.ds-grid tr :last-child{text-align:right}.ds-grid tbody tr:hover{background:var(--border-soft,#e5e9f0)}.ds-grid td:active{background:var(--selection,#e9efff)}.ds-grid td:focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:-2px}"
+    },
+    {
+      "name": "Row scale",
+      "kind": "custom",
+      "refersTo": "row-scale",
+      "description": "Use the contours as a range input for grid navigation.",
+      "html": "<div class=\"ds-scale\"><svg viewBox=\"0 0 600 287\" fill=\"none\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-strand\"><stop stop-color=\"currentColor\" stop-opacity=\"0\"/><stop offset=\".13\" stop-color=\"currentColor\" stop-opacity=\".62\"/><stop offset=\".48\" stop-color=\"currentColor\"/><stop offset=\".84\" stop-color=\"currentColor\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\".1\"/></linearGradient></defs><g stroke=\"url(#ds-strand)\" stroke-width=\"1.15\"><path opacity=\"0.48\" d=\"M0 132 C 142 -96 126 395 303 167 S 502 46 600 78\"/><path opacity=\"0.49\" d=\"M0 133.0 C 141.8 -90.8 128.0 392.0 303.4 166.1 S 501.4 49.9 600 79.2\"/><path opacity=\"0.50\" d=\"M0 133.9 C 141.6 -85.5 130.1 389.0 303.8 165.2 S 500.8 53.8 600 80.3\"/><path opacity=\"0.50\" d=\"M0 134.9 C 141.4 -80.3 132.1 386.0 304.2 164.3 S 500.2 57.8 600 81.5\"/><path opacity=\"0.51\" d=\"M0 135.9 C 141.3 -75.1 134.1 383.1 304.7 163.4 S 499.5 61.7 600 82.6\"/><path opacity=\"0.52\" d=\"M0 136.8 C 141.1 -69.8 136.2 380.1 305.1 162.5 S 498.9 65.6 600 83.8\"/><path opacity=\"0.53\" d=\"M0 137.8 C 140.9 -64.6 138.2 377.1 305.5 161.6 S 498.3 69.5 600 84.9\"/><path opacity=\"0.53\" d=\"M0 138.8 C 140.7 -59.4 140.2 374.1 305.9 160.6 S 497.7 73.5 600 86.1\"/><path opacity=\"0.54\" d=\"M0 139.8 C 140.5 -54.2 142.2 371.1 306.3 159.7 S 497.1 77.4 600 87.2\"/><path opacity=\"0.55\" d=\"M0 140.7 C 140.3 -48.9 144.3 368.1 306.7 158.8 S 496.5 81.3 600 88.4\"/><path opacity=\"0.56\" d=\"M0 141.7 C 140.2 -43.7 146.3 365.2 307.2 157.9 S 495.8 85.2 600 89.5\"/><path opacity=\"0.56\" d=\"M0 142.7 C 140.0 -38.5 148.3 362.2 307.6 157.0 S 495.2 89.2 600 90.7\"/><path opacity=\"0.57\" d=\"M0 143.6 C 139.8 -33.2 150.4 359.2 308.0 156.1 S 494.6 93.1 600 91.8\"/><path opacity=\"0.58\" d=\"M0 144.6 C 139.6 -28 152.4 356.2 308.4 155.2 S 494 97 600 93\"/><path opacity=\"0.59\" d=\"M0 145.6 C 139.4 -22.8 154.4 353.2 308.8 154.3 S 493.4 100.9 600 94.2\"/><path opacity=\"0.60\" d=\"M0 146.5 C 139.2 -17.5 156.5 350.2 309.2 153.4 S 492.8 104.8 600 95.3\"/><path opacity=\"0.60\" d=\"M0 147.5 C 139.0 -12.3 158.5 347.2 309.6 152.5 S 492.2 108.8 600 96.5\"/><path opacity=\"0.61\" d=\"M0 148.5 C 138.9 -7.1 160.5 344.3 310.1 151.6 S 491.5 112.7 600 97.6\"/><path opacity=\"0.62\" d=\"M0 149.4 C 138.7 -1.8 162.6 341.3 310.5 150.7 S 490.9 116.6 600 98.8\"/><path opacity=\"0.63\" d=\"M0 150.4 C 138.5 3.4 164.6 338.3 310.9 149.8 S 490.3 120.5 600 99.9\"/><path opacity=\"0.63\" d=\"M0 151.4 C 138.3 8.6 166.6 335.3 311.3 148.8 S 489.7 124.5 600 101.1\"/><path opacity=\"0.64\" d=\"M0 152.4 C 138.1 13.8 168.6 332.3 311.7 147.9 S 489.1 128.4 600 102.2\"/><path opacity=\"0.65\" d=\"M0 153.3 C 137.9 19.1 170.7 329.3 312.1 147.0 S 488.5 132.3 600 103.4\"/><path opacity=\"0.66\" d=\"M0 154.3 C 137.8 24.3 172.7 326.4 312.6 146.1 S 487.8 136.2 600 104.5\"/><path opacity=\"0.66\" d=\"M0 155.3 C 137.6 29.5 174.7 323.4 313.0 145.2 S 487.2 140.2 600 105.7\"/><path opacity=\"0.67\" d=\"M0 156.2 C 137.4 34.8 176.8 320.4 313.4 144.3 S 486.6 144.1 600 106.8\"/><path opacity=\"0.68\" d=\"M0 157.2 C 137.2 40 178.8 317.4 313.8 143.4 S 486 148 600 108\"/><path opacity=\"0.69\" d=\"M0 158.2 C 137.0 45.2 180.8 314.4 314.2 142.5 S 485.4 151.9 600 109.2\"/><path opacity=\"0.70\" d=\"M0 159.1 C 136.8 50.5 182.9 311.4 314.6 141.6 S 484.8 155.8 600 110.3\"/><path opacity=\"0.70\" d=\"M0 160.1 C 136.6 55.7 184.9 308.4 315.0 140.7 S 484.2 159.8 600 111.5\"/><path opacity=\"0.71\" d=\"M0 161.1 C 136.5 60.9 186.9 305.5 315.5 139.8 S 483.5 163.7 600 112.6\"/><path opacity=\"0.72\" d=\"M0 162.0 C 136.3 66.2 189.0 302.5 315.9 138.9 S 482.9 167.6 600 113.8\"/><path opacity=\"0.73\" d=\"M0 163.0 C 136.1 71.4 191.0 299.5 316.3 138.0 S 482.3 171.5 600 114.9\"/><path opacity=\"0.73\" d=\"M0 164.0 C 135.9 76.6 193.0 296.5 316.7 137.0 S 481.7 175.5 600 116.1\"/><path opacity=\"0.74\" d=\"M0 165.0 C 135.7 81.8 195.0 293.5 317.1 136.1 S 481.1 179.4 600 117.2\"/><path opacity=\"0.75\" d=\"M0 165.9 C 135.5 87.1 197.1 290.5 317.5 135.2 S 480.5 183.3 600 118.4\"/><path opacity=\"0.76\" d=\"M0 166.9 C 135.4 92.3 199.1 287.6 318.0 134.3 S 479.8 187.2 600 119.5\"/><path opacity=\"0.76\" d=\"M0 167.9 C 135.2 97.5 201.1 284.6 318.4 133.4 S 479.2 191.2 600 120.7\"/><path opacity=\"0.77\" d=\"M0 168.8 C 135.0 102.8 203.2 281.6 318.8 132.5 S 478.6 195.1 600 121.8\"/><path opacity=\"0.78\" d=\"M0 169.8 C 134.8 108 205.2 278.6 319.2 131.6 S 478 199 600 123\"/><path opacity=\"0.79\" d=\"M0 170.8 C 134.6 113.2 207.2 275.6 319.6 130.7 S 477.4 202.9 600 124.2\"/><path opacity=\"0.80\" d=\"M0 171.7 C 134.4 118.5 209.3 272.6 320.0 129.8 S 476.8 206.8 600 125.3\"/><path opacity=\"0.80\" d=\"M0 172.7 C 134.2 123.7 211.3 269.6 320.4 128.9 S 476.2 210.8 600 126.5\"/><path opacity=\"0.81\" d=\"M0 173.7 C 134.1 128.9 213.3 266.7 320.9 128.0 S 475.5 214.7 600 127.6\"/><path opacity=\"0.82\" d=\"M0 174.6 C 133.9 134.2 215.4 263.7 321.3 127.1 S 474.9 218.6 600 128.8\"/><path opacity=\"0.83\" d=\"M0 175.6 C 133.7 139.4 217.4 260.7 321.7 126.2 S 474.3 222.5 600 129.9\"/><path opacity=\"0.83\" d=\"M0 176.6 C 133.5 144.6 219.4 257.7 322.1 125.2 S 473.7 226.5 600 131.1\"/><path opacity=\"0.84\" d=\"M0 177.6 C 133.3 149.8 221.4 254.7 322.5 124.3 S 473.1 230.4 600 132.2\"/><path opacity=\"0.85\" d=\"M0 178.5 C 133.1 155.1 223.5 251.7 322.9 123.4 S 472.5 234.3 600 133.4\"/><path opacity=\"0.86\" d=\"M0 179.5 C 133.0 160.3 225.5 248.8 323.4 122.5 S 471.8 238.2 600 134.5\"/><path opacity=\"0.86\" d=\"M0 180.5 C 132.8 165.5 227.5 245.8 323.8 121.6 S 471.2 242.2 600 135.7\"/><path opacity=\"0.87\" d=\"M0 181.4 C 132.6 170.8 229.6 242.8 324.2 120.7 S 470.6 246.1 600 136.8\"/><path opacity=\"0.88\" d=\"M0 182.4 C 132.4 176 231.6 239.8 324.6 119.8 S 470 250 600 138\"/><path opacity=\"0.89\" d=\"M0 183.4 C 132.2 181.2 233.6 236.8 325.0 118.9 S 469.4 253.9 600 139.2\"/><path opacity=\"0.90\" d=\"M0 184.3 C 132.0 186.5 235.7 233.8 325.4 118.0 S 468.8 257.8 600 140.3\"/><path opacity=\"0.90\" d=\"M0 185.3 C 131.8 191.7 237.7 230.8 325.8 117.1 S 468.2 261.8 600 141.5\"/><path opacity=\"0.91\" d=\"M0 186.3 C 131.7 196.9 239.7 227.9 326.3 116.2 S 467.5 265.7 600 142.6\"/><path opacity=\"0.92\" d=\"M0 187.2 C 131.5 202.2 241.8 224.9 326.7 115.3 S 466.9 269.6 600 143.8\"/><path opacity=\"0.93\" d=\"M0 188.2 C 131.3 207.4 243.8 221.9 327.1 114.4 S 466.3 273.5 600 144.9\"/><path opacity=\"0.93\" d=\"M0 189.2 C 131.1 212.6 245.8 218.9 327.5 113.4 S 465.7 277.5 600 146.1\"/><path opacity=\"0.94\" d=\"M0 190.2 C 130.9 217.8 247.8 215.9 327.9 112.5 S 465.1 281.4 600 147.2\"/><path opacity=\"0.95\" d=\"M0 191.1 C 130.7 223.1 249.9 212.9 328.3 111.6 S 464.5 285.3 600 148.4\"/><path opacity=\"0.96\" d=\"M0 192.1 C 130.6 228.3 251.9 210.0 328.8 110.7 S 463.8 289.2 600 149.5\"/><path opacity=\"0.96\" d=\"M0 193.1 C 130.4 233.5 253.9 207.0 329.2 109.8 S 463.2 293.2 600 150.7\"/><path opacity=\"0.97\" d=\"M0 194.0 C 130.2 238.8 256.0 204.0 329.6 108.9 S 462.6 297.1 600 151.8\"/><path opacity=\"0.98\" d=\"M0 195 C 130 244 258 201 330 108 S 462 301 600 153\"/></g><path class=\"ds-ticks\" d=\"M0 286H600M0 286v-15M6 286v-5M12 286v-5M18 286v-5M24 286v-5M30 286v-10M36 286v-5M42 286v-5M48 286v-5M54 286v-5M60 286v-10M66 286v-5M72 286v-5M78 286v-5M84 286v-5M90 286v-10M96 286v-5M102 286v-5M108 286v-5M114 286v-5M120 286v-10M126 286v-5M132 286v-5M138 286v-5M144 286v-5M150 286v-15M156 286v-5M162 286v-5M168 286v-5M174 286v-5M180 286v-10M186 286v-5M192 286v-5M198 286v-5M204 286v-5M210 286v-10M216 286v-5M222 286v-5M228 286v-5M234 286v-5M240 286v-10M246 286v-5M252 286v-5M258 286v-5M264 286v-5M270 286v-10M276 286v-5M282 286v-5M288 286v-5M294 286v-5M300 286v-15M306 286v-5M312 286v-5M318 286v-5M324 286v-5M330 286v-10M336 286v-5M342 286v-5M348 286v-5M354 286v-5M360 286v-10M366 286v-5M372 286v-5M378 286v-5M384 286v-5M390 286v-10M396 286v-5M402 286v-5M408 286v-5M414 286v-5M420 286v-10M426 286v-5M432 286v-5M438 286v-5M444 286v-5M450 286v-15M456 286v-5M462 286v-5M468 286v-5M474 286v-5M480 286v-10M486 286v-5M492 286v-5M498 286v-5M504 286v-5M510 286v-10M516 286v-5M522 286v-5M528 286v-5M534 286v-5M540 286v-10M546 286v-5M552 286v-5M558 286v-5M564 286v-5M570 286v-10M576 286v-5M582 286v-5M588 286v-5M594 286v-5M600 286v-15\"/></svg><input aria-label=\"Scroll to row\" type=\"range\" min=\"1\" max=\"100000\" value=\"1\"><div class=\"ds-labels\"><span>1</span><span>25,000</span><span>50,000</span><span>75,000</span><span>100,000</span></div></div>",
+      "css": ".ds-scale{position:relative;color:var(--plot,#194cfe);margin:0 8px}.ds-scale svg{display:block;width:100%;overflow:visible}.ds-ticks{stroke:var(--border,#d3dae5)}.ds-labels{display:flex;justify-content:space-between;color:var(--faint,#606d82);font:12px/1.2 var(--mono,Geist Mono Variable, ui-monospace, monospace);margin-top:9px}.ds-labels span{width:25%;text-align:center}.ds-labels span:first-child{width:12.5%;text-align:left}.ds-labels span:last-child{width:12.5%;text-align:right}.ds-scale input{appearance:none;position:absolute;bottom:15px;left:-8px;width:calc(100% + 16px);height:16px;background:transparent;cursor:ew-resize;margin:0}.ds-scale input::-webkit-slider-thumb{appearance:none;anchor-name:--ds-marker;box-sizing:border-box;width:15px;height:15px;border:2px solid var(--bg,#ffffff);background:var(--plot,#194cfe);border-radius:50%}.ds-scale input::-moz-range-thumb{box-sizing:border-box;width:15px;height:15px;border:2px solid var(--bg,#ffffff);background:var(--plot,#194cfe);border-radius:50%}@supports (anchor-name:--ds-marker){.ds-scale::after{content:\"\";pointer-events:none;position:absolute;position-anchor:--ds-marker;left:anchor(center);bottom:23px;height:0;border-left:1px dashed currentColor;transition:height .2s ease-out}.ds-scale:is(:hover,:focus-within,:active)::after{height:calc(100% - 40px)}}@media(prefers-reduced-motion:reduce){.ds-scale::after{transition-duration:.01ms}}.ds-scale input:focus-visible{outline:2px solid var(--accent,#1b4bf6);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Contour",
+    "overview": "Fine cobalt lines sweep over a ruler. Dragging across the curves moves the customer grid, and the marker shows the first visible row. The scale gives a sense of the distance between the first and last records.\n\nThe grid sets the rhythm for the rest of the site. Thin rules keep quantities aligned across pricing, documentation and examples. Generous space separates these dense sections.",
+    "keyCharacteristics": ["Cobalt contours and a ruled row scale","Compact controls and aligned figures","Flat tables with quiet dividers"],
+    "rules": [
+      {"name":"Navigation and data","body":"Use accent for the current destination, keyboard focus and rendered count. Use plot for the contours, marker and usage lines.","section":"colors"}
+    ],
+    "dos": ["Do keep a 2px accent focus outline with a 3px offset. Inside the clipped playground, use a −2px offset.","Do right-align currency and keep tabular digits steady as counts change."],
+    "donts": ["Don't add shadows to the customer grid header or documentation code frames.","Don't let the copy action scroll away with code. Reserve 3.5rem beside the snippet."]
+  }
+}

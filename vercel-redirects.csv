@@ -56,7 +56,7 @@ source,destination,statusCode,caseSensitive,preserveQueryParams
 /docs/rendering/cell-renderers/,/features/cells/cell-components/,308,false,true
 /docs/rendering/custom-renderers/,/features/cells/cell-components/,308,false,true
 /docs/rendering/header-renderers/,/features/columns/column-headers/,308,false,true
-/docs/rendering/theming/,/getting-started/,308,false,true
+/docs/rendering/theming/,/rendering/theming/,308,false,true
 /docs/user-guide/,/getting-started/,308,false,true
 /docs/user-guide/grid-basics/,/getting-started/,308,false,true
 /docs/user-guide/loading-data/,/features/rows/row-data/,308,false,true

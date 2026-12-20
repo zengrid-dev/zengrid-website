@@ -1,5 +1,4 @@
-/** Canonical, valid destinations. In-page sections use fragments; product
- *  pages point at the (placeholder) docs/repo until those routes exist. */
+/** Canonical destinations for navigation across marketing and docs. */
 export const links = {
   github: "https://github.com/zengrid-dev/zengrid",
   npm: "https://www.npmjs.com/package/@zengrid/core",

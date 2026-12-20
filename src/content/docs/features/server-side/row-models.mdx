@@ -1,8 +1,39 @@
 ---
-title: Row Models
-description: Row Models — planned for a future ZenGrid release.
+title: Server-Side Data
+description: Fetch a window of rows, inspect request status and retry a failed load.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
+import { requestExamples } from '../../../../components/docs/playground/request-examples';
 
-<ComingSoon feature="Row Models" />
+<FeatureMeta tier="community" />
+
+When your data lives on a server, set `dataMode: 'backend'` and provide
+`onDataRequest`. Start the grid with `grid.render()`. As the viewport moves,
+the grid asks for the rows it needs.
+
+The callback receives a zero-based `startRow` and an exclusive `endRow`.
+Return those bounds with `data` and the total number of matching records in
+`totalRows`. If you enable sorting or filtering, apply the request's `query`
+on the server before taking the requested slice.
+
+## Try a request
+
+This example simulates a server with 5,000 records and a delay you can edit.
+Scroll to fetch another window. Use **Fail next request** then **Refresh**
+to inspect an error. Choose **Retry** to request the same window again.
+**Empty result** shows what happens when a query has no matches.
+
+<DemoPlayground variants={requestExamples} height={490} />
+
+## Inspect the result
+
+`grid.getDataStatus()` exposes `status`, `isLoading`, `lastLoadedRange`,
+`totalRows`, `error` and `canRetry`. `grid.refreshData()` reloads the current
+view. `grid.retryDataRequest()` repeats a failed request. The example uses the
+playground's `report()` helper to print the latest status.
+
+See [Loading States](/features/accessories/provided-overlays/) to customize
+the indicator while the request is in progress.

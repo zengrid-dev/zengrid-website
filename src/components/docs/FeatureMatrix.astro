@@ -27,20 +27,21 @@ const rows = features.map((f) => ({
 
 <div class="zg-matrix not-content">
   <label class="zg-matrix__filter">
-    Show features available in:
+    Available in
     <select data-matrix-filter>
       <option value="all">All versions</option>
       {versions.map((v) => <option value={v.id}>{v.label}</option>)}
     </select>
   </label>
 
+  <div class="matrix-scroll" tabindex="0" role="region" aria-label="Feature availability by version">
   <table class="zg-matrix__table">
     <thead>
       <tr>
         <th>Feature</th>
         <th>Tier</th>
         <th>Since</th>
-        {versions.map((v) => <th>{v.label}</th>)}
+        {versions.map((v) => <th class="zg-matrix__cell">{v.label}</th>)}
       </tr>
     </thead>
     <tbody>
@@ -59,16 +60,20 @@ const rows = features.map((f) => ({
             </td>
             <td class="zg-matrix__since">v{f.since}</td>
             {f.availability.map((a) => (
-              <td class="zg-matrix__cell">{a.ok ? '✓' : '—'}</td>
+              <td class="zg-matrix__cell">{a.ok ? 'Yes' : 'No'}</td>
             ))}
           </tr>
         ))
       }
     </tbody>
   </table>
+  </div>
 </div>
 
 <style>
+  .matrix-scroll { overflow-x: auto; }
+  .zg-matrix__table { min-width: 36rem; }
+  .zg-matrix__table thead { background: var(--surface-2); }
   .zg-matrix__filter {
     display: inline-flex;
     align-items: center;
@@ -98,9 +103,9 @@ const rows = features.map((f) => ({
     font-family: var(--sl-font-mono);
     font-size: 0.85rem;
   }
-  .zg-matrix__cell {
+  .zg-matrix__table .zg-matrix__cell {
     text-align: center;
-    font-weight: 700;
+    font-weight: 500;
   }
 </style>
 
