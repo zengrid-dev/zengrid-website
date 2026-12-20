@@ -101,11 +101,22 @@ test("ruler, responsive range and column resizing", async t => {
   await checkRange(page);
 });
 
-test("docs version filter and search", async t => {
+test("feature comparison, tier filters and docs search", async t => {
   const page = await open(t, "/feature-matrix/");
-  await page.selectOption("[data-matrix-filter]", "1.3");
-  assert.ok(await page.locator(".zg-matrix__table tbody tr:visible").count() > 0);
-  assert.equal(await page.locator('.zg-matrix__table tr[data-availability]:visible:not([data-availability~="1.3"])').count(), 0);
+  assert.equal(await page.locator('starlight-version-select, .zg-matrix select').count(), 0);
+  const visible = page.locator('.zg-matrix__table tbody tr:visible');
+  const total = await visible.count();
+  assert.ok(total >= 96);
+  await page.click('[data-matrix-filter="community"]');
+  assert.ok(await visible.count() < total);
+  assert.equal(await visible.filter({hasText:"Column Pinning"}).count(), 0);
+  const find = page.getByRole("searchbox", {name:"Find a feature"});
+  await find.fill("virtualization");
+  assert.equal(await visible.count(), 1);
+  await page.click('[data-matrix-filter="paid"]');
+  await page.getByText("No matching guides.", {exact:false}).waitFor();
+  await find.fill("pinning");
+  await visible.getByText("Column Pinning").waitFor();
   await page.click("site-search button");
   await page.fill(".pagefind-ui__search-input", "row sorting");
   await page.waitForSelector('.pagefind-ui__result a[href*="row-sorting"]');

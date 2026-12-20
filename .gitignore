@@ -1,4 +1,4 @@
-# The production host serves the locally reviewed dist/ artifact. Keep it in
+# The production host serves this locally reviewed build artifact. Keep it in
 # Git because the commercial demo dependencies are intentionally unpublished.
 
 # generated types
@@ -26,10 +26,17 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Local tooling and OS metadata
+# Local sessions, browser tests and operating system files
 /.codex
-/server.pid
+/.claude/settings.local.json
+/.impeccable/review/
+server.pid
+*.log
 *:Zone.Identifier
+Thumbs.db
+playwright-report/
+test-results/
+coverage/
 
 # Retired standalone showcase and its generated assets
 /demo/src/showcase/

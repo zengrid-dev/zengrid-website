@@ -1,0 +1,36 @@
+# ZenGrid
+
+> ZenGrid is an open-source JavaScript and TypeScript data grid for the web. The MIT-licensed package is @zengrid/core. Commercial features are marked Enterprise in the guides.
+
+## Start here
+
+- [Complete documentation in Markdown](https://www.zengrid.dev/llms-full.txt)
+
+- [Install and render a grid](https://www.zengrid.dev/getting-started/) — Mount element, column definitions and array rows.
+- [Editable Angular data grid](https://www.zengrid.dev/guides/angular-data-grid/) — Component, data bindings and edit events.
+- [Release notes](https://www.zengrid.dev/release-notes/) — Documentation versions and changes.
+- [Source](https://github.com/zengrid-dev/zengrid) — Core implementation and framework packages.
+- [Core on npm](https://www.npmjs.com/package/@zengrid/core) — Package and versions.
+- [Feature matrix](https://www.zengrid.dev/feature-matrix/) — Compare Community APIs and Enterprise extensions.
+
+## Working examples
+
+- [Browser benchmark](https://www.zengrid.dev/benchmarks/) — Measure up to one million local records and download raw results.
+- [Validation](https://www.zengrid.dev/features/editing/validation/) — Column validators and commercial rules.
+
+- [Virtual scrolling](https://www.zengrid.dev/features/virtual-scrolling/) — Row height, overscan and JavaScript and Angular examples.
+- [Scrolling performance](https://www.zengrid.dev/features/performance/scrolling-performance/) — Compare 10,000 to 500,000 rows in a browser.
+- [Server-side data](https://www.zengrid.dev/features/server-side/row-models/) — Request windows of rows and retry a failed request.
+- [Column definitions](https://www.zengrid.dev/features/columns/column-definitions/) — Field mapping, sizing and alignment.
+- [Row sorting](https://www.zengrid.dev/features/rows/row-sorting/) — Single and multi-column sorting.
+- [Filter API](https://www.zengrid.dev/features/filters/api/) — Combine conditions and restore saved filters.
+- [Quick filter](https://www.zengrid.dev/features/filters/quick-filter/) — Search across rows or specific columns.
+- [Cell editing](https://www.zengrid.dev/features/editing/overview/) — Edit and commit values.
+- [CSV export](https://www.zengrid.dev/features/import-export/csv-export/) — Export a selection, filtered view or whole dataset.
+- [Keyboard navigation](https://www.zengrid.dev/features/interactivity/keyboard-navigation/) — Move and extend selections.
+- [Theming](https://www.zengrid.dev/rendering/theming/) — Colors and typography.
+
+## Commercial options
+
+- [Pricing and licensing](https://www.zengrid.dev/buy/) — Solo and Team plans.
+- [Enterprise](https://www.zengrid.dev/enterprise/) — Private deployment, support and licensing.

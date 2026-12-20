@@ -1,6 +1,5 @@
 # Payments without a user backend
 
-Current implementation/progress: [COMMERCIAL-LAUNCH-HANDOVER.md](COMMERCIAL-LAUNCH-HANDOVER.md).
 Community `1.6.0` is published. Enterprise/License must never be published to any
 package registry; private archive and offline-signing instructions are in
 `../zengrid-enterprise/OFFLINE-RELEASE.md`.
@@ -47,10 +46,9 @@ The following work remains urgent even though checkout is enabled:
 1. **Polar account/catalog verification:** the authenticated audit on
    6 September 2026 passed Solo and Team and reported no account capability
    blocker. Re-run it before launch; this does not prove customer fulfillment.
-2. **Signed-license fulfillment:** no automated webhook endpoint is configured
-   in Polar. The existing issuer prototypes are not production services.
-   Manual delivery needs an operator, a stated delivery turnaround, an
-   installable paid package, and a tested compatible signing tool.
+2. **Signed-license fulfillment** requires an operator, an installable paid
+   package and a tested signing tool. The Cloud Run webhook handles order
+   intake. Signing and delivery remain separate manual steps.
 3. **Production signing identity:** release-date-based entitlement is now
    implemented and tested in `../zengrid-enterprise`. Production archives still
    require the real offline issuer's public key and offline manifest signature.
@@ -159,6 +157,23 @@ It intentionally does not hold the offline signing key or claim that an offline
 license can be remotely revoked. Operator alerting, offline signing, private
 package delivery, and reconciliation remain manual launch work. See
 `serverless/backend/README.md`.
+
+## Release and fulfillment checklist
+
+- Keep Enterprise and License private. Deliver versioned `.tgz` archives
+  through authenticated downloads. Solo and Team use the same code.
+- Follow `../zengrid-enterprise/OFFLINE-RELEASE.md` on an offline device.
+  Back up the private key securely and transfer only the public PEM to the
+  build machine. Set the release timestamp, build archives and sign their
+  checksums offline. Provide a trusted way to verify the public fingerprint.
+- Install the delivered packages and verify a signed evaluation key before
+  the first customer delivery.
+- Exercise purchase, duplicate events, renewal, cancellation, refund,
+  invalid products and failed delivery in an isolated Polar Sandbox.
+  Track each order from `pending_signing` through delivery or failure.
+  Keep keys and private download URLs out of logs and Firestore.
+- Repeat the authenticated audit and confirm that manual delivery can meet
+  the published turnaround.
 
 ## References
 

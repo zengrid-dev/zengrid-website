@@ -1,8 +1,77 @@
 ---
-title: Quick Filter
-description: Quick Filter — planned for a future ZenGrid release.
+title: Quick Filter for Global Grid Search
+description: Search across all grid columns or restrict a quick filter to specific fields. Combine a text search with a numeric filter in an editable JavaScript example.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
 
-<ComingSoon feature="Quick Filter" />
+<FeatureMeta tier="community" />
+
+Use `grid.filter.setQuick(query)` to keep rows containing a word or phrase.
+ZenGrid compares the query with the raw values in each row, joined with spaces.
+The comparison ignores case and trims the query. A formatted price like
+`$1,200` is searched as `1200` if the stored value is the number `1200`.
+
+## Connect a search box
+
+```js
+const search = document.querySelector('#search')
+search.addEventListener('input', () => {
+  grid.filter.setQuick(search.value, [0, 2])
+})
+```
+
+Column indices start at zero. Omit the second argument to search all columns.
+An empty array also searches all columns. Use `grid.filter.getQuick()` to
+read the current query and column list.
+
+## Try it on a parts catalog
+
+**All columns** finds “blue” in either a product or a bin label. **Product
+only** limits the same query to column zero. **In stock** adds a numeric
+condition. Clear the search to see which rows still pass that condition.
+The playground's `report()` helper shows the current query.
+
+export const catalog = `const data = [
+  ['Blue cable', 'A1', 0],
+  ['Adapter', 'Blue shelf', 8],
+  ['Blue case', 'C2', 14],
+  ['Dock', 'D4', 4]
+]
+const grid = new Zengrid(mount, {
+  rowCount: data.length, colCount: 3, rowHeight: 42, colWidth: 135,
+  columns: [
+    { field: 'item', header: 'Product', width: 160 },
+    { field: 'bin', header: 'Bin' },
+    { field: 'stock', header: 'On hand', filterable: true, filterType: 'number' }
+  ]
+})
+grid.setData(data)
+function showQuery() {
+  report('Search · ' + (grid.filter.getQuick().query || 'none'))
+}
+grid.on('filter:change', showQuery)
+`;
+
+export const variants = [
+  { id: 'all', label: 'All columns', suffix: "grid.filter.setQuick('blue')" },
+  { id: 'product', label: 'Product only', suffix: "grid.filter.setQuick('blue', [0])" },
+  { id: 'stock', label: 'In stock', suffix: "grid.filter.set(2, 'greaterThan', 0)\ngrid.filter.setQuick('blue')" }
+].map(({ id, label, suffix }) => ({
+  id, label, code: catalog + suffix,
+  hint: "Change 'blue' to 'A1' or limit the search to the bin column with [1].",
+  controls: [
+    { label: 'Clear search', action: 'grid.filter.clearQuick()' },
+    { label: 'Clear all filters', action: 'grid.filter.clear()' }
+  ]
+}));
+
+<DemoPlayground variants={variants} />
+
+## Search and column filters
+
+Rows must pass both filters. `clearQuick()` removes only the search text.
+`clear()` also removes column conditions. Keep the quick query separately
+when you [save a column filter model](/features/filters/api/).

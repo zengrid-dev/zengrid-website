@@ -54,6 +54,7 @@
 .zg-play__preview { display:flex; flex-direction:column; min-width:0; overflow:hidden; background:var(--surface); }
 .zg-play__controls { gap:.45rem; max-height:45%; overflow:auto; flex-shrink:0; }
 .zg-play__output {
+  white-space: pre-line; max-height: 8rem; overflow: auto; flex-shrink: 0;
   padding:.45rem .9rem;
   border-bottom:1px solid var(--border);
   color:var(--muted);

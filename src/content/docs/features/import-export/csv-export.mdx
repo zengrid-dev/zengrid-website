@@ -1,8 +1,79 @@
 ---
-title: CSV Export
-description: CSV Export — planned for a future ZenGrid release.
+title: Export a JavaScript Data Grid to CSV
+description: Export all rows, filtered results or a selection to CSV. Preview headers, quoted text and a chosen column order with an editable ZenGrid example.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
 
-<ComingSoon feature="CSV Export" />
+<FeatureMeta tier="community" />
+
+`grid.export.csv()` returns a comma-separated string including the column
+headers. Your app decides where to send that string. Use `grid.export.tsv()`
+for tab-separated text.
+
+## Choose what to export
+
+| Option | Values |
+| --- | --- |
+| `rows` | `'all'` by default, `'filtered'`, `'selected'` or an array of zero-based row indices |
+| `columns` | `'all'` by default, `'visible'` or an array of column indices in output order |
+| `includeHeaders` | `true` by default. Set to `false` when appending to an existing file. |
+
+## Preview a shipment list
+
+Choose **Preview CSV** to see the result below the grid. In **Selected
+rows**, select a cell first. In **Filtered rows**, change the destination
+filter and preview again. Notice how the export quotes a field containing a
+comma. The demo uses `report()` to print line breaks as separate lines.
+
+export const setup = `const shipments = [
+  [42, 'Pune', 'Cable, 2 m'],
+  [43, 'Lima', 'Adapter'],
+  [44, 'Pune', 'Desk lamp']
+]
+const grid = new Zengrid(mount, {
+  rowCount: shipments.length, colCount: 3, rowHeight: 42, colWidth: 130,
+  columns: [
+    { field: 'id', header: 'Order' },
+    { field: 'city', header: 'City', filterable: true },
+    { field: 'item', header: 'Item', width: 180 }
+  ]
+})
+grid.setData(shipments)
+`;
+
+export const variants = [
+  { id: 'full', label: 'All rows', options: "{ rows: 'all', columns: 'all' }" },
+  { id: 'filtered', label: 'Filtered rows', options: "{ rows: 'filtered', columns: 'visible' }" },
+  { id: 'selection', label: 'Selected rows', options: "{ rows: 'selected', columns: [2, 0] }" },
+  { id: 'slice', label: 'Custom order', options: "{ rows: [2, 0], columns: [1, 2], includeHeaders: false }" }
+].map(({ id, label, options }) => ({
+  id, label,
+  hint: "Change the column order or includeHeaders, then preview the export.",
+  code: setup + (id === 'filtered' ? "grid.filter.set(1, 'equals', 'Pune')\n" : '') +
+    `function preview() {
+  const text = grid.export.csv(${options})
+  report(text || 'Select a row to export')
+}`,
+  controls: [{ label: 'Preview CSV', action: 'preview()' }]
+}));
+
+<DemoPlayground variants={variants} height={470} />
+
+## Create a file in the browser
+
+```js
+const csv = grid.export.csv({ rows: 'filtered' })
+const file = new Blob([csv], { type: 'text/csv;charset=utf-8' })
+const link = document.createElement('a')
+link.href = URL.createObjectURL(file)
+link.download = 'shipments.csv'
+link.click()
+setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+```
+
+For [server-side data](/features/server-side/row-models/), the browser may
+have only a window of rows. Generate a full export from the data source
+using the same query as the grid.

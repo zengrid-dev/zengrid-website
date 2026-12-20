@@ -1,8 +1,62 @@
 ---
-title: Accessibility (ARIA)
-description: Accessibility (ARIA) — planned for a future ZenGrid release.
+title: Accessible Grid Labels and Announcements
+description: Give a virtualized data grid a name, describe its dimensions and announce user actions with ZenGrid's ARIAManager.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
 
-<ComingSoon feature="Accessibility (ARIA)" />
+<FeatureMeta tier="community" />
+
+Use `ARIAManager` from `@zengrid/core` to describe a grid container.
+Give each grid a distinct label. For virtualized data, use the dimensions
+of the collection so assistive technology can read the total size even when
+only a few rows are on screen.
+
+| Option | What to supply |
+| --- | --- |
+| `container` | The grid’s mount element |
+| `rowCount` and `colCount` | Total rows and columns |
+| `label` | A short name such as “Departures” |
+| `description` | Context that helps someone use this grid |
+| `enableLiveRegion` | Defaults to `true`. Disable it if your app already announces these changes. |
+
+## Inspect the accessible name
+
+Choose **Read attributes** to check the label and row count. Edit `label`
+and run the example again. In **Live announcements**, press **Announce
+schedule** with your screen reader enabled. The playground exposes the
+package through `zg`.
+
+export const variants = [true, false].map(live => ({
+  id: live ? 'live' : 'label', label: live ? 'Live announcements' : 'Label only',
+  hint: 'Change the name or description, then inspect the container in the accessibility tree.',
+  code: `const flights = [['Dublin', '10:00'], ['Oslo', '10:30'], ['Lisbon', '11:05']]
+const grid = new Zengrid(mount, {
+  rowCount: flights.length, colCount: 2, rowHeight: 40, colWidth: 165,
+  columns: [
+    { field: 'city', header: 'Destination' },
+    { field: 'time', header: 'Departure' }
+  ]
+})
+grid.setData(flights)
+const aria = new zg.ARIAManager({
+  container: mount, rowCount: flights.length, colCount: 2,
+  label: 'Departures',
+  description: 'Departure times are local to the airport.',
+  enableLiveRegion: ${live}
+})${live ? "\nfunction announce() { aria.announce('Three departures before noon') }" : ''}`,
+  controls: [
+    { label: 'Read attributes', action: "report(mount.getAttribute('aria-label') + ' · rows ' + mount.getAttribute('aria-rowcount'))" },
+    ...(live ? [{ label: 'Announce schedule', action: 'announce()' }] : [])
+  ]
+}));
+
+<DemoPlayground variants={variants} />
+
+Call `aria.updateSize(rowCount, colCount)` if the dimensions change. Use
+`aria.destroy()` when unmounting. Keep announcements brief and reserve
+them for meaningful changes. Test the whole workflow with a keyboard and
+screen reader, including [navigation](/features/interactivity/keyboard-navigation/),
+editing and focus after the grid updates.

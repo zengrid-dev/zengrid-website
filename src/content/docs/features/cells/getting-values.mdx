@@ -1,7 +1,11 @@
 ---
 title: Getting Values
 description: How a cell resolves the value it displays.
+tier: community
 ---
+
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
+import { values } from '../../../../components/docs/playground/cell-basics';
 
 ## Introduction
 
@@ -31,6 +35,12 @@ const renderer = {
   }
 };
 ```
+
+## Map the same route in both directions
+
+Switch between the two examples. The headers stay in place while the code swaps the values in each row. Change the array order to change the route.
+
+<DemoPlayground variants={values} />
 
 ## Next
 

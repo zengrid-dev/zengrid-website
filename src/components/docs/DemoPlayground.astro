@@ -1,5 +1,6 @@
 ---
 import "../../styles/playground.css";
+import enterpriseStyles from "../../styles/grid-enterprise.css?url";
 import type { DemoVariant } from './playground/engine';
 
 interface Props {
@@ -21,6 +22,7 @@ const { variants, height = 420, view = 'split', enterprise = false } = Astro.pro
 const first = variants[0];
 ---
 
+{enterprise && <link rel="stylesheet" href={enterpriseStyles} />}
 <div class="zg-play not-content" data-zg-play-v data-view={view} data-variants={JSON.stringify(variants)} data-enterprise={enterprise ? '1' : undefined}>
   {variants.length > 1 && (
     <div class="zg-play__tabs" role="group" aria-label="Example variant">

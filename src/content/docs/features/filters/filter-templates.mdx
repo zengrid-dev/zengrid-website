@@ -164,7 +164,7 @@ interface FilterTemplateManager {
 
 - **No core change needed.** Templates snapshot `grid.filter.getState()` +
   `getQuick()` and restore via `setState()` / `setQuick()` — the public
-  [Filter API](/features/filters/applying-filters/).
+  [Filter API](/features/filters/api/).
 - **Distinct `storageKey` per grid.** With `storage: 'local'`, two grids sharing a key
   would share templates — key them apart.
 - **The bar is optional.** `filterTemplates()` returns a headless manager; the
@@ -176,6 +176,5 @@ interface FilterTemplateManager {
 ## Next
 
 - [Filter Styling](/features/filters/filter-styling/) — theme the filter popup, down to the part.
-- [Applying Filters](/features/filters/applying-filters/) — the `grid.filter.*` API templates build on.
+- [Filter API](/features/filters/api/) — the `grid.filter.*` API templates build on.
 - [Quick Filter](/features/filters/quick-filter/) — the grid-wide search captured in a template.
-```

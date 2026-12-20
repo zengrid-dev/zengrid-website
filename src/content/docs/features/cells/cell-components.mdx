@@ -1,7 +1,11 @@
 ---
 title: Cell Components
 description: Render custom content in a cell with renderers.
+tier: community
 ---
+
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
+import { components } from '../../../../components/docs/playground/cell-basics';
 
 ## Introduction
 
@@ -29,6 +33,12 @@ const columns = [
 
 Implement the `CellRenderer` interface — you receive `params` (including the
 cell's `value`) and produce the cell's DOM.
+
+## Format a price
+
+Switch currency or change the precision in `NumberRenderer`. This changes the display only. The amounts stay in the original units. The playground exposes the core exports as `zg`.
+
+<DemoPlayground variants={components} />
 
 ## Next
 

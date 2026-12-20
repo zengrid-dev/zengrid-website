@@ -20,18 +20,18 @@ const imageUrl = new URL(image, origin).href;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
+  "@type": "WebSite",
   name: seo.name,
-  applicationCategory: "DeveloperApplication",
-  operatingSystem: "Web",
-  description,
   url: origin.href,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
+  description: seo.description,
+  mainEntity: {
+    "@type": "SoftwareSourceCode",
+    name: "@zengrid/core",
+    programmingLanguage: "TypeScript",
+    codeRepository: links.github,
+    sameAs: links.npm,
+    license: "https://opensource.org/license/mit/",
   },
-  sameAs: [links.github, links.twitter],
 };
 ---
 
@@ -57,8 +57,8 @@ const jsonLd = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
 
-<script
+{Astro.url.pathname === "/" && <script
   type="application/ld+json"
   set:html={JSON.stringify(jsonLd)}
   is:inline
-/>
+/>}

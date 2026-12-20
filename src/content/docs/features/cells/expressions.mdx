@@ -4,6 +4,9 @@ description: Derive cell values with the formula engine.
 tier: enterprise
 ---
 
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
+import { expressions } from '../../../../components/docs/playground/cell-basics';
+
 import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
 
 <FeatureMeta tier="enterprise" />
@@ -15,6 +18,12 @@ The formula engine is an **enterprise** feature: it ships in
 values rather than storing them — totals, ratios, and other derived fields
 update as the underlying data changes. Community builds have no formula
 capability.
+
+## Calculate invoice amounts
+
+Use `calculatedColumn` from Enterprise to multiply two fields in the same row. Change the discount percentage to see the net amount for each line. Keep the calculated column after the source fields.
+
+<DemoPlayground variants={expressions} enterprise />
 
 ## Next
 
