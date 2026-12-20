@@ -19,20 +19,24 @@ grid.setData(Array.from({ length: count }, (_, i) => {
   return [i + 1, 'Account ' + (i + 1), sample[2], sample[3]]
 }))
 
-function measure(first, last, active) {
+function measure(label, first, last, active) {
   const pool = grid.getStats().poolStats
-  report('Rows ' + (first + 1) + '–' + (last + 1)
+  report(label + ' · Rows ' + (first + 1) + '–' + (last + 1)
     + ' · ' + active + ' active cells · ' + pool.total + ' total cells')
 }
 
 grid.on('scroll', ({ firstRow, lastRow, renderedNodes }) => {
-  measure(firstRow, lastRow, renderedNodes)
+  measure('Scroll event', firstRow, lastRow, renderedNodes)
 })
-const range = grid.scroll.getVisibleRange()
-measure(range.startRow, range.endRow - 1, grid.getStats().poolStats.active)`,
+function inspect() {
+  const range = grid.scroll.getVisibleRange()
+  measure('Current pool', range.startRow, range.endRow - 1, grid.getStats().poolStats.active)
+}
+inspect()`,
   controls: [
     { label: "First row", action: "grid.scroll.toCell(0, 0)" },
     { label: "Jump to middle", action: "grid.scroll.toCell(Math.floor(count / 2), 0)" },
+    { label: "Inspect pool", action: "inspect()" },
     { label: "Last row", action: "grid.scroll.toCell(count - 1, 0)" },
   ]
 }));

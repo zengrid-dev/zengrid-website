@@ -13,8 +13,8 @@ npm run astro -- dev stop
 ```
 
 Always start through the npm script so its pre-hook clears the Astro content
-cache. The build uses local ZenGrid core, enterprise and license bundles configured in
-`astro.config.mjs`.
+cache. Community demos load `@zengrid/core` from npm. The Enterprise and license
+bundles use local builds configured in `astro.config.mjs`.
 
 ## Build and verify
 
@@ -31,6 +31,26 @@ The browser tests exercise the local preview without submitting orders. Set
 
 The [design system](DESIGN.md) documents the site tokens and responsive layout.
 The [concept comparison](design/concepts/README.md) shows the three studies.
+
+## Search and documentation
+
+`npm run build` generates the sitemap, Pagefind index and `dist/llms-full.txt`
+from the public guides. The Markdown export includes playground examples and
+controls. `public/llms.txt` links to it and to the main entry points.
+
+Use `<ComingSoon />` on unfinished feature pages. The build keeps their URLs
+available while excluding them from search, the feature matrix and the sitemap.
+Published features need a `tier` in frontmatter and their own editable demo.
+Add mixed-tier details in `src/config/features.ts` when a guide covers both
+packages. Use `since` only when the release is known.
+
+The deployment check verifies canonical URLs, internal links, crawler settings
+and both spellings of each legacy path. Keep `vercel-redirects.csv` in sync with
+`vercel.json`. The local preview serves the built pages. Vercel applies redirects.
+
+For browser measurements use `/benchmarks/`. Export results with the JSON
+button and keep the browser, window size and power settings fixed across runs.
+The measurement source lives in `src/components/benchmark/run.ts`.
 
 ## Payments
 
@@ -50,15 +70,11 @@ development defaults to email contact for plans without readiness flags.
 A local `.env` API token can run the admin audit separately from the static site. Signing secrets belong outside this repository. The fulfillment
 backend under `serverless/backend/` is deployed separately to Cloud Run.
 
-## Production cutover
-
-See [SITE-CUTOVER-PLAN.md](SITE-CUTOVER-PLAN.md) for replacing the existing
-Vercel deployment while preserving the production domains, legacy URLs, private
-commercial dependencies, and rollback path.
+## Production deployment
 
 Vercel serves the reviewed `dist/` artifact committed to Git. It does not rebuild
 the Astro source because the Enterprise and license demo packages are unpublished.
-Prepare every production update on a trusted checkout before committing it:
+Prepare each production update on a trusted checkout before committing it.
 
 ```sh
 npm ci
@@ -66,8 +82,10 @@ npm run deploy:prepare
 git add dist
 ```
 
-The Git-triggered Vercel build runs `npm run deploy:verify` to check the artifact,
-the current package version, legacy redirects and both paid checkout links.
+The Git-triggered Vercel build runs `npm run deploy:verify` and rejects an absent,
+incomplete, or checkout-disabled artifact. After deployment, check the production
+domain, apex redirect, legacy paths, search, demos and checkout links. If a
+regression affects visitors, promote the last verified deployment in Vercel.
 
 ## Documentation work
 

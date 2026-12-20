@@ -1,7 +1,8 @@
+import { verifySearch } from "./verify-search.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { coreVersionLabel, currentDocsVersionLabel } from "../../src/config/core-version.mjs";
+import { coreVersionLabel } from "../../src/config/core-version.mjs";
 
 const root = new URL("../../dist/", import.meta.url);
 const repository = new URL("../../", import.meta.url);
@@ -37,10 +38,11 @@ const home = readFileSync(new URL("index.html", root), "utf8");
 const gettingStarted = readFileSync(new URL("getting-started/index.html", root), "utf8");
 assert(home.includes(`data-core-version="${coreVersionLabel}"`),
   "The homepage version does not match @zengrid/core");
-assert(gettingStarted.includes(currentDocsVersionLabel),
+assert(gettingStarted.includes(`data-core-version="${coreVersionLabel}"`),
   "The docs version does not match @zengrid/core");
 
 const config = JSON.parse(readFileSync(new URL("vercel.json", repository), "utf8"));
+verifySearch(root, files, config.redirects);
 const csvRows = readFileSync(new URL("vercel-redirects.csv", repository), "utf8")
   .trim().split(/\r?\n/).slice(1).map((line) => line.split(","));
 const configured = new Map(config.redirects.map((redirect) => [

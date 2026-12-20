@@ -6,7 +6,7 @@ import { Badge } from '@astrojs/starlight/components';
 interface Props {
   since?: string;
   deprecated?: string;
-  tier?: 'community' | 'enterprise';
+  tier?: 'community' | 'enterprise' | 'both';
 }
 
 const { since, deprecated, tier } = Astro.props;
@@ -14,7 +14,7 @@ const { since, deprecated, tier } = Astro.props;
 
 <div class="zg-feature-meta not-content">
   {since && <Badge text={`Since v${since}`} variant="note" size="medium" />}
-  {tier === 'enterprise' && <Badge text="Enterprise" variant="caution" size="medium" />}
-  {tier === 'community' && <Badge text="Community" variant="success" size="medium" />}
+  {(tier === 'community' || tier === 'both') && <Badge text="Community" variant="success" size="medium" />}
+  {(tier === 'enterprise' || tier === 'both') && <Badge text="Enterprise" variant="caution" size="medium" />}
   {deprecated && <Badge text={`Deprecated in v${deprecated}`} variant="danger" size="medium" />}
 </div>

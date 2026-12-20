@@ -1,10 +1,13 @@
 ---
-title: Configuration
-description: How columns are configured on the grid.
+title: Configure Data Grid Columns
+description: Configure a ZenGrid table with fixed or resizable columns. Try header height, drag-to-reorder and fallback widths in an editable example.
 tier: community
 sidebar:
   order: 1
 ---
+
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
+import { columnSetup } from '../../../../components/docs/playground/cell-basics';
 
 import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
 
@@ -23,7 +26,7 @@ the links to each topic.
 ## The `columns` option
 
 Each entry in `columns` is a [column definition](/features/columns/column-definitions/).
-At minimum a column needs a `field` (which data key it reads) and a `header`.
+Give each column a `field` identifier and a `header`. For array rows, the column position determines which value appears.
 
 ```ts
 import { Zengrid } from '@zengrid/core';
@@ -70,6 +73,12 @@ const grid = new Zengrid(el, {
   columns,
 });
 ```
+
+## Try two layouts
+
+Compare a resizable table with a fixed one. Switch the two column flags independently to allow resizing while keeping the column order fixed.
+
+<DemoPlayground variants={columnSetup} />
 
 ## Where to go next
 

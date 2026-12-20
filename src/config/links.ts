@@ -14,8 +14,7 @@ export const links = {
   license: "/legal/license/",
   contact: "mailto:hello@zengrid.dev",
   twitter: "https://twitter.com/zengrid",
-  about: "https://docs.zengrid.dev/about",
-  performance: "https://docs.zengrid.dev/performance",
+  performance: "/features/performance/scrolling-performance/",
   // in-page anchors
   features: "#features",
   demo: "#demo",

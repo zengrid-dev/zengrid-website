@@ -30,7 +30,7 @@ async function mount(host: HTMLElement) {
   const tabBtns = host.querySelectorAll<HTMLButtonElement>('[data-variant-btn]');
 
   const { EditorView, basicSetup, keymap, javascript, editorTheme, zg, Zengrid, chips, currency } =
-    await loadDependencies();
+    await loadDependencies(Boolean(host.dataset.enterprise));
   const helpers = host.dataset.enterprise ? await enterpriseScope(zg) : {};
   const rows = generateRows(PLAY_ROW_COUNT);
   let grid: any = null;

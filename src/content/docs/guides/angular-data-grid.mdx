@@ -1,0 +1,103 @@
+---
+title: Build an Editable Angular Data Grid
+description: Install the ZenGrid Angular wrapper, bind rows and columns, edit quantities and handle commit events. Compare virtual scrolling with local pagination.
+---
+
+import DemoPlayground from '../../../components/docs/DemoPlayground.astro';
+
+Use `ZenGridComponent` to display orders, sort by part name and edit
+quantities in a standalone Angular component. The example keeps changes
+in browser memory. It makes no requests to a backend.
+
+## Install the Angular wrapper
+
+In an existing Angular application with `@angular/forms` installed, add
+the matching wrapper and core versions. The wrapper published as 1.5.0
+depends on core 1.5.0. The [standalone TypeScript guide](/getting-started/)
+uses the newer core package directly.
+
+```sh
+npm install @zengrid/angular@1.5.0 @zengrid/core@1.5.0 @zengrid/shared@1.3.0
+```
+
+Import the grid stylesheet at the top of the application's global `src/styles.css`.
+
+```css
+@import '@zengrid/core/dist/styles.css';
+```
+
+## Bind the data and listen for edits
+
+Create `orders.component.ts`. The column order matches the three values in
+each row. A fixed height gives the virtual scroller room to render.
+
+```ts
+import { Component } from '@angular/core'
+import { ZenGridComponent, type ColumnDef } from '@zengrid/angular'
+
+@Component({
+  selector: 'app-orders',
+  standalone: true,
+  imports: [ZenGridComponent],
+  template: `
+    <zen-grid style="height: 360px"
+      [rowCount]="rows.length" [colCount]="columns.length"
+      [rowHeight]="40" [colWidth]="150"
+      [columns]="columns" [data]="rows"
+      (editCommit)="lastQuantity = $event.newValue"
+    />
+    <p role="status">Last quantity entered: {{ lastQuantity }}</p>
+  `,
+})
+export class OrdersComponent {
+  lastQuantity = 'No edits yet'
+  columns: ColumnDef[] = [
+    { field: 'id', header: 'Order' },
+    { field: 'part', header: 'Part', sortable: true },
+    { field: 'quantity', header: 'Quantity', editable: true, editor: 'number' },
+  ]
+  rows = Array.from({ length: 2000 }, (_, i) =>
+    [10001 + i, 'Part ' + (i % 80), 1 + (i % 24)])
+}
+```
+
+Add `OrdersComponent` to the parent component's `imports` and place
+`<app-orders />` in its template. Double-click a quantity, enter a number
+and press Enter. The `editCommit` output carries the cell coordinates,
+old value and new value. Press Escape to cancel an edit.
+
+## Compare scrolling and pagination
+
+The playground runs the JavaScript grid configuration on the site's current
+Community core. It lets you compare the two layouts without compiling Angular.
+To use paging in Angular, bind `[pagination]="{ enabled: true, pageSize: 20 }"`
+on `<zen-grid>`. Change the page size or row height to see how many orders fit.
+
+export const variants = [false, true].map(paged => ({
+  id: paged ? 'pages' : 'scroll', label: paged ? 'Local pages' : 'Virtual scrolling',
+  hint: 'Double-click Quantity and press Enter. Change rowHeight or try 10 rows per page.',
+  code: `const orders = Array.from({ length: 2000 }, (_, i) =>
+  [10001 + i, 'Part ' + (i % 80), 1 + (i % 24)])
+const grid = new Zengrid(mount, {
+  rowCount: orders.length, colCount: 3, rowHeight: 40, colWidth: 150,
+  pagination: { enabled: ${paged}, pageSize: 20 },
+  columns: [
+    { field: 'id', header: 'Order' },
+    { field: 'part', header: 'Part', sortable: true },
+    { field: 'quantity', header: 'Quantity', editable: true, editor: 'number' }
+  ]
+})
+grid.on('edit:commit', ({ newValue }) => report('Last quantity entered · ' + newValue))
+grid.setData(orders)`
+}));
+
+<DemoPlayground variants={variants} view="demo" height={480} />
+
+## Connect a backend
+
+Both examples load every order. For a larger dataset, use
+[server-side data loading](/features/server-side/row-models/) to request
+windows of rows. Keep the order ID with the edited value when you
+[save changes](/features/editing/saving-values/). A visible row number can
+change after sorting. Your application owns pending changes, server validation
+and conflict handling.

@@ -1,6 +1,6 @@
 ---
-title: Virtual Scrolling
-description: Render only the rows in view so huge datasets stay fast.
+title: JavaScript Data Grid with Virtual Scrolling
+description: Build a virtualized grid with ZenGrid, tune row height and overscan, and inspect rendered cells in a 50,000-row example. Includes JavaScript and Angular.
 since: 1.0.0
 tier: community
 ---
@@ -11,12 +11,16 @@ import GridDemo from '../../../components/docs/GridDemo.astro';
 
 <FeatureMeta since="1.0.0" tier="community" />
 
-## Introduction
+A grid with virtual scrolling creates cells for the visible rows and a buffer
+above and below them. ZenGrid does this by default. You can scroll through
+50,000 records without creating 50,000 row elements in the browser.
 
-Virtual scrolling is the core of ZenGrid. Instead of putting every row in the
-DOM, the grid renders only the rows inside (and just around) the viewport and
-recycles those nodes as you scroll. A one-million-row dataset stays a few dozen
-nodes.
+**Virtualization limits rendering work.** If you pass all rows to `setData()`,
+they still occupy memory. Use [server-side loading](/features/server-side/row-models/)
+when you also want to limit how many records the browser fetches.
+
+[Try the editable example](#live-demo) or
+[compare cell counts at three dataset sizes](/features/performance/scrolling-performance/).
 
 ## How it works
 
@@ -32,32 +36,30 @@ create/destroy churn.
 This is on by default; there is no flag to enable. It is available in every
 tier, in every version of ZenGrid.
 
-## Types
+## How many rows will the grid render?
 
-```ts
-interface GridOptions {
-  /** Total number of rows. The grid never materializes them all. */
-  rowCount: number;
-  /** Row height in px — one fixed number, or an array of per-row heights.
-   *  Required by the type; a missing value falls back to 30 at runtime. */
-  rowHeight: number | number[];
-}
-```
+For a 360 px body with 36 px rows, exactly ten rows fit when the top edge
+aligns with a row. With `overscanRows: 4`, allow about four extra rows on
+each side. Near the start or end there are fewer rows to buffer. Partially
+visible rows and the header can also change the count.
+
+Use a larger buffer if rapid scrolling reveals gaps. Reduce it when you have
+expensive [cell renderers](/features/cells/cell-components/), then compare
+the active cell count at the same scroll position.
 
 ## Code
 
-Pick a framework tab to see the equivalent setup. Your choice syncs across every
-code sample on the page and is remembered as you navigate.
+Start with the [mount, rows and columns](/getting-started/#the-code-explained) from a working grid. The JavaScript example uses `el` for the mount. In Angular, supply `rows` and `columns` from your component.
 
 <Tabs syncKey="framework">
 <TabItem label="JavaScript">
-```ts
+```js
 import { Zengrid } from '@zengrid/core';
 import '@zengrid/core/dist/styles.css';
 
 const grid = new Zengrid(el, {
-  rowCount: 1_000_000,
-  rowHeight: 46,
+  rowCount: rows.length, colCount: columns.length,
+  rowHeight: 46, colWidth: 160, overscanRows: 4,
   columns,
 });
 
@@ -65,28 +67,34 @@ grid.setData(rows);
 ```
 </TabItem>
 <TabItem label="Angular">
+Follow the [Angular setup](/guides/angular-data-grid/) to install the wrapper and add the global stylesheet.
+
 ```ts
 import { Component } from '@angular/core';
 import { ZenGridComponent, type ColumnDef } from '@zengrid/angular';
-import '@zengrid/core/dist/styles.css';
 
 @Component({
   selector: 'app-grid',
   standalone: true,
   imports: [ZenGridComponent],
   template: `
-    <zen-grid
-      [rowCount]="1_000_000"
+    <zen-grid style="height: 360px"
+      [rowCount]="rows.length"
       [colCount]="columns.length"
       [rowHeight]="46"
+      [colWidth]="160"
+      [overscanRows]="4"
       [columns]="columns"
       [data]="rows"
     />
   `,
 })
 export class GridComponent {
-  columns: ColumnDef[] = columns;
-  rows = rows;
+  columns: ColumnDef[] = [
+    { field: 'id', header: 'ID', width: 120 },
+    { field: 'name', header: 'Customer', width: 220 },
+  ];
+  rows = Array.from({ length: 50_000 }, (_, i) => [i + 1, 'Customer ' + (i + 1)]);
 }
 ```
 </TabItem>

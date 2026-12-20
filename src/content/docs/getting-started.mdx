@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-description: Install ZenGrid and render your first virtualized grid — then edit it live, right here in the docs.
+title: Getting Started with the JavaScript Data Grid
+description: Install @zengrid/core, mount a grid in a sized container and load rows with setData. Try the editable example and copy the TypeScript setup.
 tableOfContents: false
 ---
 
@@ -30,14 +30,18 @@ TypeScript package, try the editor, then use the setup below in your app.
   </TabItem>
 </Tabs>
 
+Import `@zengrid/core/dist/styles.css` once. This is the CSS path exported
+by core 1.6.0. The [standalone example](#the-code-explained) includes both imports.
+
 ## Try it live
 
 Open **Split** to see the code alongside the grid. Try changing a column’s
 `width`, renaming a `header`, or enabling `sortable`. Edits run automatically.
 You can also press **Run** or use <kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd>.
 
-The example runs locally in your browser using the core API from the
-`@zengrid/enterprise` bundle.
+This demo runs the published `@zengrid/core` Community package in your browser.
+The playground supplies 50,000 sample rows and two cell renderers. The
+standalone example below includes its own data and uses the default renderers.
 
 <Playground />
 
@@ -49,34 +53,46 @@ label. Reorder a column and its data follows its slot.
 
 ## The code, explained
 
-Here's the same setup as a copy-paste starting point.
+Use these steps in a project with a JavaScript or TypeScript bundler.
+The example needs a container with a height and one array per record.
 
 <Steps>
 
-1. Import the grid and its stylesheet.
+1. Add a mount element to your HTML.
 
-   ```ts
-   import { Zengrid } from '@zengrid/core';
-   import '@zengrid/core/dist/styles.css';
+   ```html
+   <div id="orders" style="height: 360px"></div>
    ```
 
-2. Create a grid against a mount element.
+2. Import the grid and define your data in a module that runs after the element exists.
 
    ```ts
-   const grid = new Zengrid(document.getElementById('app')!, {
-     rowCount: 1_000_000,
+   import { Zengrid } from '@zengrid/core'
+   import '@zengrid/core/dist/styles.css'
+
+   const rows = [
+     ['Asha', 'Pune', 1200],
+     ['Luis', 'Lima', 950],
+     ['Mina', 'Seoul', 1420],
+   ]
+   ```
+
+3. Create the grid and load the records. Click **Customer** to sort them.
+
+   ```ts
+   const mount = document.getElementById('orders')
+   if (!mount) throw new Error('Missing orders container')
+
+   const grid = new Zengrid(mount, {
+     rowCount: rows.length, colCount: 3,
+     rowHeight: 40, colWidth: 160,
      columns: [
-       { field: 'name', header: 'Name', width: 240, sortable: true },
-       { field: 'region', header: 'Region', width: 160 },
-       { field: 'revenue', header: 'Revenue', width: 160 },
+       { field: 'customer', header: 'Customer', width: 210, sortable: true },
+       { field: 'city', header: 'City' },
+       { field: 'total', header: 'Total', align: 'right' },
      ],
-   });
-   ```
-
-3. Feed it data — `setData` renders automatically.
-
-   ```ts
-   grid.setData(rows);
+   })
+   grid.setData(rows)
    ```
 
    Register custom renderers before the first `setData()` so the grid can
@@ -86,15 +102,21 @@ Here's the same setup as a copy-paste starting point.
 
 </Steps>
 
+## Why is my grid blank?
+
+Check the height of the mount element in your browser's layout inspector.
+A percentage height needs a parent with a defined height. If the grid has space
+but the rows are empty, compare the values in your first row with the column
+order. When you remove the view, call `grid.destroy()` before reusing its mount.
+
 ## Where to next
 
+- Build an [editable Angular data grid](/guides/angular-data-grid/).
+- See how [virtual scrolling](/features/virtual-scrolling/) limits the number of rendered cells.
+- Combine [column filters](/features/filters/api/) with a [quick search](/features/filters/quick-filter/).
 - Customize colors and header text with [Theming](/rendering/theming/).
 - Load rows on demand with [Server-Side Data](/features/server-side/row-models/).
 - Browse the [Feature Matrix](/feature-matrix/) to see what ships in each version and tier.
 - Read the [Release Notes](/release-notes/) for what changed between versions.
-- Explore individual features in the sidebar — each one includes a live, working demo.
 
-:::tip[Versioned docs]
-Use the version dropdown in the top bar to read the docs for the exact version
-you're running. Search is scoped to the version you're viewing.
-:::
+For projects on v1.3, see the [archived setup guide](/1.3/getting-started/).

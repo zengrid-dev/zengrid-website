@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { coreVersionLabel } from '../config/core-version.mjs';
+import { links } from '../config/site';
+import source from '../components/benchmark/run.ts?raw';
+---
+<Layout title="JavaScript Data Grid Benchmark | 10,000 to 1 Million Rows | ZenGrid"
+  description="Run ZenGrid Community in your browser with up to one million rows. Measure grid setup, scroll frame intervals and DOM cells. Inspect source and download raw results.">
+  <header><Nav /></header>
+  <main id="main">
+    <h1>Data grid benchmark</h1>
+    <p class="intro">How does the same four-column grid handle 10,000 rows and one million?
+      Run ZenGrid Community {coreVersionLabel} on your device. Each run creates its sample data in this tab.</p>
+    <section aria-label="Benchmark controls">
+      <div class="line">
+        <label>Rows
+          <select id="dataset" class="control">
+            {[10000,100000,500000,1000000].map(n =>
+              <option value={n} selected={n === 100000}>{n.toLocaleString('en-US')}</option>)}
+          </select>
+        </label>
+        <button type="button" class="action" id="run-benchmark" data-version={coreVersionLabel} disabled>Run benchmark</button>
+        <output id="progress">Choose a row count to start.</output>
+      </div>
+      <noscript>Enable JavaScript to run this test.</noscript>
+      <div id="benchmark-grid" aria-label="Benchmark sample data">
+        <p>The grid will scroll through 480 rows and jump to the last record.</p>
+      </div>
+      <p>Large runs hold all rows in memory. Start with 10,000 on devices with limited memory.</p>
+    </section>
+    <section id="runs" hidden>
+      <div class="line">
+        <h2>Your results</h2>
+        <button type="button" class="control" id="download">Download JSON</button>
+      </div>
+      <div class="results-scroll" role="region" tabindex="0" aria-label="Results, newest first">
+        <table>
+          <thead><tr>{['Rows','Prepare','Mount','Two frames','Frame p95','Jump + check','Cells'].map(text =>
+            <th scope="col">{text}</th>)}</tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p>Results stay in this tab until you reload. The download includes the browser identifier, logical CPU count, viewport dimensions, pixel ratio and all 60 frame intervals for each run.</p>
+    </section>
+    <section>
+      <h2>What the test measures</h2>
+      <dl>
+        <div><dt>Prepare</dt><dd>Time to generate the rows in memory. The script and styles have already loaded.</dd></div>
+        <div><dt>Mount</dt><dd>Time spent in the grid constructor and <code>setData()</code>. Two frames starts at the same point and waits for two animation callbacks, giving the browser a chance to paint.</dd></div>
+        <div><dt>Frame p95</dt><dd>The 57th value after sorting 60 frame intervals from shortest to longest. Each step scrolls eight rows. Display refresh rate and other tabs can affect the result.</dd></div>
+        <div><dt>Jump + check</dt><dd>Time to jump to the end, wait two animation frames and check for the final record. The cell count includes all populated cells in view and in the buffer.</dd></div>
+      </dl>
+      <p>Keep the window size, zoom and browser fixed. Run once to warm up, then repeat each size at least three times. Compare the middle result for each measure. This is a local rendering test. It excludes network requests, sorting and backend work.</p>
+      <details>
+        <summary>View benchmark source</summary>
+        <pre tabindex="0"><code>{source}</code></pre>
+      </details>
+      <p>To change the buffer or row height, use the <a href={links.performance}>editable scrolling test</a>.
+        For datasets that exceed client memory, try <a href="/features/server-side/row-models/">server-side data loading</a>.</p>
+    </section>
+  </main>
+  <Footer slot="footer" />
+</Layout>
+<script>
+  import '../components/benchmark/runner';
+</script>
+<style>
+  main { margin: clamp(2rem,5vw,4rem) auto 5rem; max-width: 64rem; }
+  p, dd, output { color: var(--muted); max-width: 72ch; }
+  p { margin: 1rem 0; }
+  .intro { font-size: 1.16rem; max-width: 64ch; }
+  .line, label { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem; }
+  label { font-weight: 550; }
+  output { margin-left:auto; }
+  section { margin-top: 2.5rem; }
+  #benchmark-grid { margin-top: 1rem; height: 356px; border: 1px solid var(--border); border-radius:9px; overflow:hidden; }
+  #benchmark-grid p { margin:auto; height:100%; padding:1rem; display:grid; place-items:center; text-align:center; }
+  #runs .line { justify-content: space-between; }
+  .results-scroll, pre { display:block; max-width:100%; overflow:auto; margin-top:1rem; }
+  table { width:100%; text-align:right; white-space:nowrap; }
+  th, tbody :global(td) { padding:.7rem; border-bottom:1px solid var(--border); }
+  th { background:var(--surface-2); font-weight:550; }
+  th:first-child, tbody :global(td:first-child) { text-align:left; }
+  dl { margin-block:1.5rem; }
+  dl div { display:grid; grid-template-columns: 23% 1fr; border-top:1px solid var(--border); padding-block:1rem; }
+  dt, summary { font-weight:560; }
+  summary, a { color:var(--accent); }
+  a { text-decoration:underline; text-underline-offset:.2em; }
+  details { padding-block:1rem; }
+  pre { background:#111928; color:#edf3ff; padding:1.25rem; font-size:.875rem; border-radius:6px; max-height:60vh; }
+  @media(max-width:740px) {
+    table, tbody { display:block; }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tbody :global(tr) { display:block; margin-block:1rem; }
+    tbody :global(td), tbody :global(td:first-child) {
+      display:flex; justify-content:space-between; gap:1rem; padding:.45rem .65rem;
+    }
+    tbody :global(td:first-child) { background:var(--surface-2); font-weight:560; }
+    tbody :global(td)::before { content:attr(data-label); color:var(--muted); }
+    dl div { display:block; }
+    dt { margin-bottom:.35rem; }
+    output { margin-left:0; }
+    .action,.control { padding-inline:.7rem; }
+  }
+</style>

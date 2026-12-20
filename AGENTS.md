@@ -8,6 +8,15 @@ and stop. Lib gaps/mislabels get fixed in the library (`../zengrid`) or enterpri
 (`../zengrid-enterprise`) — never papered over in the site — and reported to the
 user. That file is the source of truth for what's done and what's next.
 
+## Website-vs-implementation audit playbook
+
+When the user says **"run the audit"**, read **`AUDIT-HANDOVER.md`** and follow it:
+launch a 16-agent swarm to check every docs page, marketing claim, and price/tier
+statement against the real lib source (`../zengrid`, `../zengrid-enterprise`),
+consolidate findings into `AUDIT-REPORT.md`, fix everything docs-side, and report
+lib gaps to the user (never paper them over in the site). Its Progress Log tracks
+resumable state.
+
 ## Development
 
 Start the dev server through the npm script (background mode), never the bare

@@ -21,6 +21,13 @@ function cmpSemver(a, b) {
 }
 
 async function init() {
+  const search = document.querySelector('site-search');
+  const viewedId = search?.dataset.version || 'current';
+
+  // On the latest version every documented feature already exists, so there is
+  // nothing newer to point at.
+  if (viewedId === 'current') return;
+
   let index;
   try {
     const res = await fetch('/feature-index.json');
@@ -29,18 +36,11 @@ async function init() {
     return; // No index → silently do nothing.
   }
 
-  const search = document.querySelector('site-search');
-  const viewedId = search?.dataset.version || 'current';
-
-  // On the latest version every documented feature already exists, so there is
-  // nothing newer to point at.
-  if (viewedId === 'current') return;
-
   const viewed = index.versions.find((v) => v.id === viewedId);
   if (!viewed) return;
 
   // Features that were introduced *after* the version currently being viewed.
-  const newer = index.features.filter((f) => cmpSemver(f.since, viewed.semver) > 0);
+  const newer = index.features.filter((f) => f.since && cmpSemver(f.since, viewed.semver) > 0);
   if (newer.length === 0) return;
 
   const latest = index.versions.find((v) => v.id === 'current');

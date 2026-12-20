@@ -3,8 +3,8 @@
   <path transform="translate(72 64) scale(1.6)" fill="#1b4bf6" d="M5 2h27l-4 8H1zm5 10h16l-5 8H5zm-6 10h27l-4 8H0z"/>
   <g fill="#101726" font-weight="600" letter-spacing="-3">
     <text x="140" y="105" font-size="52">ZenGrid</text>
-    <text x="72" y="246" font-size="84">A fast, virtualized</text>
-    <text x="72" y="336" font-size="84">data grid for the web.</text>
+    <text x="72" y="246" font-size="84">Find and fix errors</text>
+    <text x="72" y="336" font-size="84">in large datasets.</text>
   </g>
   <g fill="none" stroke="#1b4bf6" stroke-width="2">
     <defs>

@@ -1,6 +1,6 @@
 ---
-title: Scrolling Performance
-description: Compare the number of rendered rows and active cells as the dataset grows.
+title: Virtual Scrolling Performance at 500,000 Rows
+description: Compare three grid sizes in the same viewport. Measure active cells and pooled elements at 10,000, 100,000 and 500,000 rows in your browser.
 tier: community
 ---
 
@@ -22,9 +22,44 @@ and the grid's pool statistics. `report()` prints a message in this playground.
 
 <DemoPlayground variants={performanceExamples} view="demo" />
 
+## How many cells does the grid render?
+
+In two runs using Chromium 143, this four-column example had 68 populated
+cells after a jump to the middle at each dataset size. A larger dataset still
+requires more memory for the data itself.
+
+| Records loaded | Rows intersecting the viewport | Rows with cells, including the buffer | Populated cells |
+| ---: | ---: | ---: | ---: |
+| 10,000 | 9 | 17 | 68 |
+| 100,000 | 9 | 17 | 68 |
+| 500,000 | 9 | 17 | 68 |
+
+### Repeat the measurement
+
+1. Open **Demo** in a 1440 × 900 browser window at 100% zoom. Our scrollable
+   area measured 1022 × 289 CSS pixels. The row height was 36 pixels.
+2. Choose a dataset, select **Jump to middle** and wait for scrolling to stop.
+3. Choose **Inspect pool**. For an independent count, run the following
+   in the browser console on this page. It counts cell elements with row
+   and column coordinates and excludes unused elements in the pool.
+
+```js
+const cells = document.querySelectorAll('[data-zg-grid] .zg-cell[data-row][data-col]')
+const rowIds = new Set(Array.from(cells, cell => cell.dataset.row))
+console.table({ rows: rowIds.size, cells: cells.length })
+```
+
+The default buffer here is four rows on each side. Other viewport sizes and
+settings will change these counts. This experiment measures DOM size only.
+It does not measure load time, memory consumption or frame rate.
+
+For timings and raw frame intervals, [run the benchmark with up to one million rows](/benchmarks/).
+
 ## Inspect the cell pool
 
 `grid.getStats().poolStats.active` counts cells in use. The pool's `total`
 also includes cells available for reuse. You can inspect the rendered range
 at any time with `grid.scroll.getVisibleRange()`. Its `endRow` is exclusive.
-The `scroll` event reports an inclusive `lastRow` instead.
+The `scroll` event reports an inclusive `lastRow`. During a jump the event
+can report the previous pool size before rendering finishes. The two readouts
+identify when each measurement was taken.

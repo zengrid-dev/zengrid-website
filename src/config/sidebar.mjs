@@ -1,5 +1,8 @@
 export const sidebar = [
-  { label: 'Start Here', items: [{ label: 'Getting Started', slug: 'getting-started' }] },
+  { label: 'Start Here', items: [
+    { label: 'Getting Started', slug: 'getting-started' },
+    { label: 'Angular Data Grid', slug: 'guides/angular-data-grid' }
+  ] },
   {
     label: 'Features',
     items: [
@@ -8,6 +11,7 @@ export const sidebar = [
       {
         label: 'Data & Lifecycle',
         items: [
+          { label: 'CSV Export', slug: 'features/import-export/csv-export' },
           { label: 'Server-Side Data', slug: 'features/server-side/row-models' },
           { label: 'Loading States', slug: 'features/accessories/provided-overlays' },
           { label: 'State & Lifecycle', slug: 'features/state-lifecycle' },
@@ -99,6 +103,8 @@ export const sidebar = [
         label: 'Filters',
         items: [
           { label: 'Overview', slug: 'features/filters/overview' },
+          { label: 'Quick Filter', slug: 'features/filters/quick-filter' },
+          { label: 'Filter API', slug: 'features/filters/api' },
           { label: 'Column Filters', slug: 'features/filters/column-filters' },
           { label: 'Text Filter', slug: 'features/filters/text-filter' },
           { label: 'Number Filter', slug: 'features/filters/number-filter' },
@@ -154,7 +160,7 @@ export const sidebar = [
           { label: 'Undo / Redo Edits', slug: 'features/editing/undo-redo' },
           { label: 'Full Row', slug: 'features/editing/full-row' },
           { label: 'Validation', slug: 'features/editing/validation' },
-          { label: 'Batch Editing', slug: 'features/editing/batch/row-data' }
+          { label: 'Batch Updates by Row ID', slug: 'features/editing/batch/row-data' }
         ]
       },
       {

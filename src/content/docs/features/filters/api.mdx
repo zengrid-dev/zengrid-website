@@ -1,8 +1,90 @@
 ---
-title: Filter API
-description: Filter API — planned for a future ZenGrid release.
+title: JavaScript Grid Filter API
+description: Apply numeric and text conditions from code, combine conditions with AND or OR, and save and restore column filters in ZenGrid.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
 
-<ComingSoon feature="Filter API" />
+<FeatureMeta tier="community" />
+
+Use `grid.filter` to connect your own controls to the same filters as the
+[header popups](/features/filters/column-filters/). Column numbers start at
+zero. `set` replaces one column's conditions. `setColumn` takes an array of
+conditions and an optional `'AND'` or `'OR'` operator.
+
+## Try an order queue
+
+**Amount range** keeps orders between 100 and 500, including both endpoints.
+**Two statuses** matches either of two labels. **Both filters** requires
+the amount and status to match. Change the bounds or labels in the editor.
+
+export const setup = `const orders = [
+  [101, 'Paid', 75], [102, 'Open', 100], [103, 'Refunded', 250],
+  [104, 'Pending', 500], [105, 'Open', 700]
+]
+const grid = new Zengrid(mount, {
+  rowCount: orders.length, colCount: 3, rowHeight: 40, colWidth: 140,
+  columns: [
+    { field: 'id', header: 'Order' },
+    { field: 'status', header: 'Status', filterable: true },
+    { field: 'amount', header: 'Amount', filterable: true, filterType: 'number' }
+  ]
+})
+grid.setData(orders)
+function readModel() {
+  report('Filtered columns · ' + grid.filter.getState().length)
+}
+grid.on('filter:change', readModel)
+`;
+
+export const amount = `grid.filter.setColumn(2, [
+  { operator: 'greaterThanOrEqual', value: 100 },
+  { operator: 'lessThanOrEqual', value: 500 }
+], 'AND')`;
+
+export const statuses = `grid.filter.setColumn(1, [
+  { operator: 'equals', value: 'Open' },
+  { operator: 'equals', value: 'Pending' }
+], 'OR')`;
+
+export const variants = [
+  { id: 'range', label: 'Amount range', query: amount },
+  { id: 'status', label: 'Two statuses', query: statuses },
+  { id: 'both', label: 'Both filters', query: amount + '\n' + statuses }
+].map(({id, label, query}) => ({
+  id, label,
+  hint: 'Save the initial filters, clear them and restore the saved view. Edit the conditions to change the result.',
+  code: setup + query + '\nlet saved = grid.filter.getState()',
+  controls: [
+    { label: 'Save filters', action: 'saved = grid.filter.getState()' },
+    { label: 'Only paid', action: "grid.filter.set(1, 'equals', 'Paid')" },
+    { label: 'Clear status', action: 'grid.filter.clearColumn(1)' },
+    { label: 'Clear all', action: 'grid.filter.clear()' },
+    { label: 'Restore', action: 'grid.filter.setState(saved)' }
+  ]
+}));
+
+<DemoPlayground variants={variants} height={460} />
+
+## Save filters and search text
+
+`getState()` returns column models. The [quick filter](/features/filters/quick-filter/)
+has its own query and optional columns. Restore the two parts on a grid with
+the same column order.
+
+```js
+const saved = {
+  filters: grid.filter.getState(),
+  search: grid.filter.getQuick()
+}
+
+function restore() {
+  grid.filter.setState(saved.filters)
+  grid.filter.setQuick(saved.search.query, saved.search.columns ?? undefined)
+}
+```
+
+Use `grid.on('filter:change', handler)` to update a summary when the model
+changes. For requests delegated to a server, see [Server-Side Data](/features/server-side/row-models/).

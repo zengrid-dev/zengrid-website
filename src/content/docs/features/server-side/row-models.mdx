@@ -28,6 +28,15 @@ to inspect an error. Choose **Retry** to request the same window again.
 
 <DemoPlayground variants={requestExamples} height={490} />
 
+## Where do edits go when a window unloads?
+
+The request callback reads rows. To keep edits across requests, your application
+needs to store pending values by record ID, apply them when that record loads
+again and submit changes to your backend for validation. Sorting can move a
+record to a different row number. See [saving values](/features/editing/saving-values/)
+and [batch updates by row ID](/features/editing/batch/row-data/) for the boundaries
+of those APIs.
+
 ## Inspect the result
 
 `grid.getDataStatus()` exposes `status`, `isLoading`, `lastLoadedRange`,

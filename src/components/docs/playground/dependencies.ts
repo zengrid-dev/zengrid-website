@@ -1,6 +1,6 @@
 import { buildEditorTheme } from './editor-theme';
 
-export async function loadDependencies() {
+export async function loadDependencies(enterprise: boolean) {
   const [
     { EditorView, basicSetup },
     { keymap },
@@ -14,7 +14,7 @@ export async function loadDependencies() {
     import('@codemirror/lang-javascript'),
     import('@codemirror/language'),
     import('@lezer/highlight'),
-    import('@zengrid/enterprise'),
+    enterprise ? import('@zengrid/enterprise') : import('@zengrid/core'),
   ]);
   const { Zengrid, NumberRenderer, ChipRenderer } = zg;
   const editorTheme = buildEditorTheme({

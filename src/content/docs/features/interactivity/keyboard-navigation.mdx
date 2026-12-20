@@ -1,8 +1,55 @@
 ---
-title: Keyboard Navigation
-description: Keyboard Navigation — planned for a future ZenGrid release.
+title: Data Grid Keyboard Navigation
+description: Navigate cells, jump to the first or last row, and extend a selection with the keyboard in an editable ZenGrid demo.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
 
-<ComingSoon feature="Keyboard Navigation" />
+<FeatureMeta tier="community" />
+
+Focus the grid with Tab or click a cell. If no cell is active, the first
+navigation key activates the top left cell. After that, the keys below move
+within the grid. While an editor is open its input handles the keystrokes.
+
+| Keys | Action |
+| --- | --- |
+| Arrow keys | Move one cell |
+| Home or End | Move to the first or last column in the row |
+| Ctrl or Cmd with Home or End | Jump to the first or last cell in the grid |
+| Page Up or Page Down | Move by approximately one viewport |
+| Shift with a navigation key | Extend the selection from its anchor |
+| Ctrl or Cmd with A | Select all when selection is available |
+
+## Try navigating a stock list
+
+Choose **Focus grid**, press an arrow key and then try End. Use Shift with
+the arrow keys to select several cells. Switch to **Tall rows** to see how
+the Page Down step changes with the number of rows in view.
+
+export const variants = [32, 60].map(height => ({
+  id: 'height-' + height, label: height === 32 ? 'Compact rows' : 'Tall rows',
+  hint: 'Change rowHeight and practice jumping to the last item with Ctrl or Cmd + End.',
+  code: `const stock = Array.from({ length: 250 }, (_, i) =>
+  ['Item ' + (i + 1), 'Bin ' + (i % 12 + 1), i % 17])
+const grid = new Zengrid(mount, {
+  rowCount: stock.length, colCount: 3, rowHeight: ${height}, colWidth: 120,
+  columns: [
+    { field: 'name', header: 'Stock item', width: 165 },
+    { field: 'bin', header: 'Location' },
+    { field: 'units', header: 'Units' }
+  ]
+})
+grid.setData(stock)
+grid.on('selection:change', ({ ranges }) => {
+  const first = ranges[0]
+  if (first) report('Selected rows ' + (first.startRow + 1) + '–' + (first.endRow + 1))
+})`,
+  controls: [{ label: 'Focus grid', action: 'mount.focus()' }]
+}));
+
+<DemoPlayground variants={variants} />
+
+Read about [cell selection](/features/selection/cell-selection/) and
+[starting and stopping an edit](/features/editing/start-stop/).

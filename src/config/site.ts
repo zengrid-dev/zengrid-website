@@ -6,8 +6,8 @@ export { footer } from "./footer";
 
 export const seo = {
   name: "ZenGrid",
-  title: "ZenGrid — Virtualized TypeScript data grid",
-  description: "Sort, edit and scroll through 100,000 sample rows with ZenGrid, an open-source TypeScript data grid for the web.",
+  title: "ZenGrid | JavaScript and TypeScript Data Grid",
+  description: "Try 100,000 rows in the open-source ZenGrid data grid. Edit cells, validate values and load rows on demand with live JavaScript and TypeScript examples.",
   ogImage: "/og.svg",
   twitterHandle: "@zengrid",
   locale: "en_US",
@@ -16,6 +16,7 @@ export const seo = {
 export const nav = [
   { label: "Examples", href: links.features },
   { label: "Documentation", href: links.docs },
+  { label: "Benchmarks", href: "/benchmarks/" },
   { label: "Pricing", href: links.pricing },
   { label: "Enterprise", href: links.enterprise },
 ];
