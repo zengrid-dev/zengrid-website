@@ -1,7 +1,7 @@
 ---
 title: Column Moving
 description: Let users reorder columns by dragging their headers.
-tier: enterprise
+tier: community
 sidebar:
   order: 6
 ---
@@ -9,7 +9,7 @@ sidebar:
 import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
 import GridDemo from '../../../../components/docs/GridDemo.astro';
 
-<FeatureMeta tier="enterprise" />
+<FeatureMeta tier="community" />
 
 ## Introduction
 
@@ -74,6 +74,6 @@ reorder.move('col-0', 2); // move the first column to index 2
 
 ## Live demo
 
-Drag a header left or right to reorder its column.
+Move headers by dragging them. Try locking one column and changing the drag options.
 
-<GridDemo label="Column moving · Enterprise" />
+<GridDemo feature="moving" />

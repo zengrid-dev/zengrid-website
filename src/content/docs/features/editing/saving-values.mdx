@@ -56,9 +56,12 @@ It runs on commit **after** `valueParser`, with these params:
 | `setValue(field, value)` | Write any column in this row by its `field`. |
 | `row` / `field` | The display row index and this column's field. |
 
-Return `false` to signal nothing changed and skip the repaint; return anything
-else (or nothing) and the grid refreshes. Writing a sibling column repaints the
-visible rows so the derived value shows immediately.
+Return `false` to **veto the write**: the row keeps its old value, nothing is
+repainted, no undo entry is recorded, and no `edit:commit` event fires — the
+editor still closes, and `edit:end` fires with the original value. Return anything
+else (or nothing) and the grid saves and refreshes. Writing a sibling column —
+via `setValue` or by mutating `params.data` directly — repaints the **whole row**,
+so every derived value shows immediately.
 
 ## Try it live
 

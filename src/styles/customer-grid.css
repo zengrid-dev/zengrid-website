@@ -1,0 +1,82 @@
+#demo {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+  overflow:clip;
+}
+.toolbar, .metrics, .metrics span, #jump, #jump div, .demo-links, .demo-links :is(button,a) {
+  display:flex;
+  align-items:center;
+}
+.toolbar, .demo-links { padding:.8rem 1.2rem; gap:1.5rem; justify-content:space-between; }
+.metrics { color:var(--muted); }
+.metrics span { gap:5px; }
+.metrics span + span { border-left:1px solid var(--border); margin-left:1.25rem; padding-left:1.25rem; }
+.metrics svg { color:var(--faint); margin-right:4px; }
+.metrics span:last-child svg, #rendered { color:var(--accent); }
+.metrics b { font-weight:600; color:var(--ink); }
+#jump { gap:.75rem; font-weight:500; }
+#jump div { border-radius:5px; border:1px solid var(--border); }
+#jump input { width:5.3rem; padding:.38rem .7rem; font-variant-numeric:tabular-nums; }
+#jump button { padding:.45rem .65rem; color:var(--accent); border-left:1px solid var(--border); }
+#jump button:hover { background:var(--selection); }
+.grid-shell { position:relative; border-block:1px solid var(--border); }
+#customers { height:412px; }
+#sample { position:absolute; inset:0; overflow:auto; background:var(--surface); }
+#sample table { width:100%; text-align:left; white-space:nowrap; }
+#sample :is(th,td) { height:46px; padding:0 14px; border-bottom:1px solid var(--border-soft); }
+#sample th { background:var(--surface-2); height:44px; }
+#customers .zg-header { box-shadow:none; }
+#customers .zg-header-cell { font-size:14px; font-weight:550; color:var(--muted); }
+#customers .zg-cell { font-size:15px; padding-inline:15px; }
+#customers .zg-header-cell { padding-inline:9px; }
+#customers .zg-cell[data-col="0"] { color:var(--faint); font:13px var(--mono); }
+#customers .zg-cell[data-col="1"] { font-weight:530; }
+#customers .zg-cell[data-col="2"] svg { fill:currentColor; width:18px; height:18px; margin-right:10px; }
+#customers .zg-cell[data-col="3"] { color:var(--muted); }
+#customers .zg-cell[data-col="5"] svg { width:112px; height:26px; color:var(--plot); }
+.customer-state { display:inline-flex; align-items:center; gap:8px; font-size:14px; }
+.customer-state::before { content:""; width:7px; height:7px; background:var(--faint); border-radius:50%; }
+.customer-state.Active::before { background:#0ab275; }
+.customer-state.Trial::before { background:#e89813; }
+.demo-links { color:var(--muted); flex-wrap:wrap; }
+.demo-links :is(a,button) { gap:.5rem; color:var(--ink); font-weight:530; }
+.demo-links :is(a,button):hover { color:var(--accent); }
+#grid-help { margin-right:auto; }
+#grid-source { background:#121928; color:#e9efff; }
+#grid-source summary { font:500 14px var(--mono); padding:.8rem 1.2rem; background:#1d2840; border-top:1px solid #32405b; }
+#grid-source pre { padding:1.3rem; overflow:auto; max-height:65vh; line-height:1.7; }
+@media(max-width:950px) {
+  .metrics span + span { margin-left:.65rem; padding-left:.65rem; }
+  .metrics svg { display:none; }
+  .demo-links { gap:.7rem; }
+}
+@media(max-width:785px) {
+  .toolbar { display:block; }
+  .metrics { justify-content:space-between; }
+  .metrics span + span { border:0; margin:0; padding:0; }
+  #jump { margin-top:.8rem; justify-content:space-between; }
+  #jump button { padding:.6rem .9rem; }
+  #jump input { width:6.5rem; }
+  .toolbar,.demo-links { padding:.8rem .9rem; }
+  .demo-links :is(button,a) { min-height:38px; }
+  #grid-help { width:100%; }
+  #customers { height:320px; }
+}
+@media(max-width:550px) {
+  #customers .zg-cell { font-size:14px; padding-inline:9px; }
+  #customers .zg-header-cell { padding-inline:3px; }
+  #customers .zg-cell[data-col="0"] { font-size:12px; }
+  #customers .zg-cell[data-col="2"] svg { margin-right:6px; }
+}
+@media(max-width:480px) {
+  .metrics { align-items:flex-start; font-size:13px; }
+  .metrics span { flex-direction:column; gap:0; align-items:start; }
+  .metrics span:nth-child(2) { flex-direction:column-reverse; align-items:center; }
+  .metrics span:last-child { align-items:end; }
+  .metrics b { font-size:14px; }
+  .metrics span:nth-child(2) b { font-size:13px; line-height:21.7px; }
+}
+#customers[hidden] + #sample { position:static; }

@@ -1,0 +1,27 @@
+---
+import { priceLabel, seatLabel, type BuyPlan } from "../../config/plans";
+import CheckoutAction from "./CheckoutAction.astro";
+interface Props { plan: BuyPlan }
+const { plan } = Astro.props;
+---
+<article id={plan.key} aria-labelledby={`${plan.key}-name`}>
+  <h2 id={`${plan.key}-name`}>{plan.name}</h2>
+  <div>{seatLabel(plan)}<p>{plan.support}</p></div>
+  <div><strong>{priceLabel(plan)}</strong> USD / year</div>
+  <CheckoutAction plan={plan} />
+</article>
+<style>
+  article {
+    display:grid; grid-template-columns:1fr 1.6fr 1.3fr minmax(150px, auto);
+    gap:1rem; align-items:center; border-bottom:1px solid var(--border); padding:2rem 1.5rem;
+  }
+  article:first-child { border-top:1px solid var(--border); }
+  article:target { background:var(--selection); }
+  h2, strong { font-size:1.7rem; font-weight:560; letter-spacing:-.025em; }
+  p { color:var(--muted); font-size:15px; }
+  @media(max-width:760px) {
+    article { grid-template-columns:1fr auto; gap:.7rem; padding:1.3rem .75rem; }
+    article div:nth-of-type(2) { grid-area:1/2; font-size:14px; }
+    article div:first-of-type, article :global(a) { grid-column:1/-1; }
+  }
+</style>

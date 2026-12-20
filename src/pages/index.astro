@@ -2,27 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
-import ProofStrip from "../components/ProofStrip.astro";
 import LiveGrid from "../components/LiveGrid.astro";
-import CodeAndWhy from "../components/CodeAndWhy.astro";
+import Examples from "../components/Examples.astro";
 import Pricing from "../components/Pricing.astro";
-import Frameworks from "../components/Frameworks.astro";
-import CTA from "../components/CTA.astro";
 import Footer from "../components/Footer.astro";
 ---
-
 <Layout>
-  <header>
-    <Nav />
-  </header>
+  <header><Nav /></header>
   <main id="main">
     <Hero />
-    <ProofStrip />
     <LiveGrid />
-    <CodeAndWhy />
+    <Examples />
     <Pricing />
-    <Frameworks />
-    <CTA />
   </main>
   <Footer slot="footer" />
 </Layout>

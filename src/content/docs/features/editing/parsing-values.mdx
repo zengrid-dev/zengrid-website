@@ -32,10 +32,12 @@ const grid = new Zengrid(mount, {
 });
 ```
 
-It runs **once per commit, after validation passes and before the value is
-stored**. Whatever it returns becomes the new cell value — and the `newValue` on
-the `edit:commit` event and the undo/redo history. Return `oldValue` to reject
-the edit and leave the cell untouched.
+It runs **once per commit, after the editor's own validity check passes and
+before the value is stored** — a column-level declarative `validator`, if any,
+runs on the *parsed* value afterwards. Whatever it returns becomes the new cell
+value — and the `newValue` on the `edit:commit` event and the undo/redo history.
+Return `oldValue` to keep the cell's current value: the write becomes a no-op
+and no undo entry is recorded, though `edit:commit` and `edit:end` still fire.
 
 ### The parser params
 
@@ -44,7 +46,7 @@ the edit and leave the cell untouched.
 | Field | What it is |
 |-------|------------|
 | `newValue` | The raw value the editor committed — usually the typed string. |
-| `oldValue` | The cell's value **before** the edit. Return it to reject. |
+| `oldValue` | The cell's value **before** the edit. Return it to keep the current value. |
 | `row` | The display row index. |
 | `field` | This column's `field`. |
 | `data` | The whole source row, so you can parse against sibling cells. |
@@ -122,7 +124,7 @@ grid.setData(rows);
   {
     id: 'guard',
     label: 'Clamp, reject & derive',
-    hint: "MRR clamps into 0…50,000 (type 999999 → stored 50000; type 'abc' → rejected, old value kept). Name refuses to go blank by returning oldValue. The readout shows edit:commit's newValue — proof that the STORED value is the parsed one. Reject an edit and no commit fires at all.",
+    hint: "MRR clamps into 0…50,000 (type 999999 → stored 50000; type 'abc' → rejected, old value kept). Name refuses to go blank by returning oldValue. The readout shows edit:commit's newValue — proof that the STORED value is the parsed one. Reject an edit (return oldValue) and the cell keeps its value with no undo entry — but edit:commit still fires.",
     code: `// valueParser is also your last gate: clamp ranges, reject junk (return
 // oldValue), or derive from sibling cells via params.data.
 const clampMrr = ({ newValue, oldValue }) => {

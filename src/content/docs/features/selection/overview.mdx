@@ -40,6 +40,11 @@ the array you passed to `setData`, not its on-screen position. That means a stor
 selection survives a sort or filter. Use `grid.rows.toSourceIndex` /
 `toDisplayedIndex` to convert if you are working from screen positions. (This
 differs from `grid.editing`, which uses view coordinates.)
+
+Two consequences on a sorted or filtered grid: a shift-clicked run that looks
+contiguous on screen is decomposed into **one range per contiguous source run**,
+so `getRanges()` can return several ranges for a single gesture; and copying that
+span to the clipboard yields exactly the **visible rows, in on-screen order**.
 :::
 
 ## Interactions you get for free

@@ -45,8 +45,10 @@ columns: [
 
 :::note[Row spans, not row lists]
 `grid.selection.getRanges()` returns **ranges** — each with a `startRow`/`endRow`.
-A shift-selected run of rows 3–7 is one range, not five. Expand them yourself, or
-use `grid.selection.isRowSelected(row)` to test a single row.
+A shift-selected run of rows 3–7 is one range, not five — in source order. On a
+sorted or filtered grid the same gesture decomposes into one range per contiguous
+source run, so iterate the array rather than assuming a single span. Expand them
+yourself, or use `grid.selection.isRowSelected(row)` to test a single row.
 :::
 
 ## Try it live

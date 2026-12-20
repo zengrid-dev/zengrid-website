@@ -1,8 +1,47 @@
 ---
 title: State & Lifecycle
-description: State & Lifecycle — planned for a future ZenGrid release.
+description: Save and restore a grid view and observe interaction events.
+tier: community
 ---
 
-import ComingSoon from '../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../components/docs/DemoPlayground.astro';
+import { stateExamples } from '../../../components/docs/playground/state-examples';
 
-<ComingSoon feature="State & Lifecycle" />
+<FeatureMeta tier="community" />
+
+A snapshot stores the column layout, sort order and active filters. It leaves
+row data out, so you can restore a saved view against a fresh dataset with
+the same columns. Call `grid.state.getSnapshot()` to save the view and
+`grid.state.applySnapshot(snapshot)` to restore it.
+
+## Try a saved view
+
+Resize a column and select **Save view**. Choose **Sort and filter** to change
+the view, then **Restore view**. In **Events**, sort, select cells or scroll
+to see the latest event. The playground's `report()` helper displays the result.
+
+<DemoPlayground variants={stateExamples} height={450} />
+
+## Keep a view between visits
+
+Save a snapshot when the user chooses to remember the view. Apply it after
+creating the grid and loading its data. Use a storage key specific to the
+dataset and column schema.
+
+```js
+function saveView() {
+  localStorage.setItem('directory-v1', JSON.stringify(grid.state.getSnapshot()))
+}
+
+function restoreView() {
+  const saved = localStorage.getItem('directory-v1')
+  if (saved) grid.state.applySnapshot(JSON.parse(saved))
+}
+```
+
+## Listen for changes
+
+Use `grid.on(event, handler)` to subscribe and `grid.off(event, handler)`
+with the same function to unsubscribe. Call `grid.destroy()` when the
+component unmounts to release the grid's resources.

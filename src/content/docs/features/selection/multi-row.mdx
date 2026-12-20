@@ -38,8 +38,11 @@ it.
 
 :::note[Selections are stored as spans]
 A shift-selected run of rows 4–10 is a single range (`startRow: 4, endRow: 10`),
-not seven entries. To count selected rows, sum `endRow - startRow + 1` across
-`getRanges()`; to test one row, use `isRowSelected(row)`.
+not seven entries — in source order. On a **sorted or filtered** grid the same
+gesture can come back as **several** ranges: the on-screen run is decomposed into
+one range per contiguous *source* run. To count selected rows, sum
+`endRow - startRow + 1` across `getRanges()`; to test one row, use
+`isRowSelected(row)`.
 :::
 
 ## Try it live

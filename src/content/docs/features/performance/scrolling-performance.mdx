@@ -1,8 +1,30 @@
 ---
 title: Scrolling Performance
-description: Scrolling Performance — planned for a future ZenGrid release.
+description: Compare the number of rendered rows and active cells as the dataset grows.
+tier: community
 ---
 
-import ComingSoon from '../../../../components/docs/ComingSoon.astro';
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
+import { performanceExamples } from '../../../../components/docs/playground/performance-examples';
 
-<ComingSoon feature="Scrolling Performance" />
+<FeatureMeta tier="community" />
+
+Switch between 10,000 and 500,000 rows and jump to the middle of each
+dataset. The row indices change, but the number of active cells depends on the
+viewport, column widths and buffer. The demo builds the entire dataset in
+memory, so larger examples still take more time and memory to prepare.
+
+Change `overscanRows` to keep more rows ready just outside the viewport.
+Increase `rowHeight` to fit fewer rows in view. The readout uses the
+[scroll event](/features/virtual-scrolling/#measuring-the-rendered-window)
+and the grid's pool statistics. `report()` prints a message in this playground.
+
+<DemoPlayground variants={performanceExamples} view="demo" />
+
+## Inspect the cell pool
+
+`grid.getStats().poolStats.active` counts cells in use. The pool's `total`
+also includes cells available for reuse. You can inspect the rendered range
+at any time with `grid.scroll.getVisibleRange()`. Its `endRow` is exclusive.
+The `scroll` event reports an inclusive `lastRow` instead.

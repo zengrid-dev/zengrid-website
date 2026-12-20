@@ -8,4 +8,5 @@
  * dropped from the production build, so the grid mounts unstyled.
  */
 @import '@zengrid/core/dist/styles.css';
+@import '@zengrid/core/styles/features/loading/loading.styles.css';
 @import '@zengrid/enterprise/styles.css';

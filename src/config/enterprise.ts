@@ -1,56 +1,32 @@
-import { links } from "./links";
-import type { Accent } from "./site";
-
 export const enterprise = {
-  badge: "For teams that ship at scale",
   title: "ZenGrid Enterprise",
-  titleAccent: "grids you can bet the business on.",
-  description:
-    "Everything in the paid tiers, plus the guarantees larger teams need: an SLA, a named contact, flexible licensing, and deployment options that fit your stack — including air-gapped.",
-  primaryCta: { label: "Contact sales", href: links.contact },
-  secondaryCta: { label: "See every feature", href: links.api },
+  description: "Unlimited developer seats, a support agreement and deployment options for private networks. Includes all paid plugins and editors.",
   capabilities: [
     {
-      title: "SLA-backed support",
-      body: "Guaranteed response times in writing, a shared channel with our engineers, and escalation paths that don't route through a public issue tracker.",
-      accent: "coral",
+      title: "Licensing and deployment",
+      items: [
+        ["Licensing", "Unlimited developer seats with custom terms. Redistribution, OEM and perpetual licenses are available."],
+        ["Private infrastructure", "Install from your private registry, deploy on premises or run on an air-gapped network. License checks run locally."],
+        ["Security review", "Request a software bill of materials (SBOM) and get help completing vendor security questionnaires."],
+      ],
     },
     {
-      title: "Named engineering contact",
-      body: "A dedicated point of contact who knows your codebase and your rollout — not a fresh ticket every time you reach out.",
-      accent: "teal",
+      title: "Engineering support",
+      items: [
+        ["Service level agreement", "Get written response times, a shared channel with engineers and a private escalation path."],
+        ["Named contact", "Work with a dedicated engineer who knows your integration and deployment schedule."],
+        ["Migration and onboarding", "Review your architecture with an engineer and get help migrating your existing grid and loading your first million rows."],
+      ],
     },
-    {
-      title: "Security & compliance",
-      body: "Security-review support, SBOMs on request, and answers to your vendor questionnaires so procurement isn't the thing that blocks the ship date.",
-      accent: "violet",
-    },
-    {
-      title: "Custom licensing",
-      body: "Unlimited developer seats, redistribution and OEM terms, and perpetual options — licensing shaped to how your product actually ships.",
-      accent: "amber",
-    },
-    {
-      title: "Flexible deployment",
-      body: "Install from your private registry, run fully on-prem, or operate air-gapped. No phone-home, no runtime license check calling out.",
-      accent: "teal",
-    },
-    {
-      title: "Onboarding & migration",
-      body: "Guided migration from your current grid, an architecture review of your integration, and hands-on help getting the first million rows on screen.",
-      accent: "violet",
-    },
-  ] as { title: string; body: string; accent: Accent }[],
-  included: {
-    title: "Every Enterprise feature, included.",
-    body: "Row grouping and aggregation, set filters, range and fill handles, rich cell editors, master row dragging, cell notes, and more — all bundled, all supported.",
-    linkLabel: "Browse the full feature matrix →",
-    linkHref: links.api,
-  },
-  contact: {
-    title: "Let's talk about your rollout.",
-    body: "Tell us your team size, framework, and timeline. We'll come back with licensing and a plan — usually within one business day.",
-    primary: { label: "Contact sales", href: links.contact },
-    secondary: { label: "Read the docs", href: links.docs },
-  },
+  ],
+  included: [
+    ["Row grouping and aggregation", "/features/row-grouping/overview/"],
+    ["Set filters", "/features/filters/list-filter/"],
+    ["Range selection", "/features/selection/range-handle/"],
+    ["Fill handle", "/features/selection/fill-handle/"],
+    ["Rich cell editors", "/features/editing/provided/search-select/"],
+    ["Cell notes", "/features/cells/notes/"],
+    ["Row dragging", "/features/rows/row-dragging/managed/"],
+  ],
+  contact: "Include your team size, framework and timeline in your email. We usually reply within one business day.",
 };

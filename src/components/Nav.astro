@@ -1,37 +1,69 @@
 ---
 import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { nav, links } from "../config/site";
-
-const isExternal = (href: string) => /^https?:\/\//.test(href);
-const destination = (href: string) =>
-  href.startsWith("#") && Astro.url.pathname !== "/" ? `/${href}` : href;
 ---
-
-<nav class="flex flex-wrap items-center justify-between gap-4 py-[22px]" aria-label="Primary">
-  <a href="/" aria-label="ZenGrid home" class="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral">
-    <Logo />
-  </a>
-  <div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px] font-medium text-muted">
-    {
-      nav.map((item) => (
-        <a
-          href={destination(item.href)}
-          target={isExternal(item.href) ? "_blank" : undefined}
-          rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
-          class="text-muted hover:text-coral-sh transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
-        >
-          {item.label}
-        </a>
-      ))
-    }
+<nav aria-label="Primary">
+  <a href="/" aria-label="ZenGrid home"><Logo /></a>
+  <div id="main-links">
+    {nav.map(({href,label}) => (
+      <a href={href.startsWith("#") ? "/" + href : href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+    ))}
+  </div>
+  <div class="tools">
+    <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label="ZenGrid on GitHub">
+      <svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.72-.49.06-.48.06-.48.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.65 3.94.28.25.54.74.54 1.49v2.2c0 .21.15.45.55.38A8 8 0 0 0 8 0Z"/>
+      </svg>
+      <span>GitHub</span>
+    </a>
     <ThemeToggle />
-    <a
-      href={links.getStarted}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="bg-ink text-bg px-[18px] py-[9px] rounded-full font-semibold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
-      >Get started</a
-    >
+    <button type="button" id="nav-menu" aria-expanded="false" aria-controls="main-links" aria-label="Navigation menu">
+      <Icon name="menu" size={21} /><Icon name="close" size={21} />
+    </button>
   </div>
 </nav>
+<style>
+  nav, #main-links, .tools, .tools a { display:flex; align-items:center; }
+  nav {
+    min-height: 78px;
+    gap: clamp(2rem, 5vw, 5rem);
+    font-size: 15px;
+    font-weight: 510;
+    position: relative;
+  }
+  nav::after { content:""; position:absolute; bottom:0; height:1px; left:0; right:0; background:var(--border-soft); }
+  #main-links { gap:clamp(1.25rem, 2.6vw, 2.25rem); }
+  [aria-current], nav a:hover { color:var(--accent); }
+  .tools { margin-left:auto; gap:1rem; }
+  .tools a { gap:.55rem; }
+  .tools a::after { content:""; width:1px; height:20px; margin-left:.9rem; background:var(--border); }
+  #nav-menu { display:none; }
+  @media (max-width: 790px) {
+    nav { min-height:64px; flex-wrap:wrap; gap:0; }
+    .tools { height:64px; gap:4px; }
+    .tools a, #nav-menu { display:grid; place-items:center; height:42px; width:40px; }
+    .tools span, .tools a::after, #nav-menu[aria-expanded="false"] :global(svg:last-child),
+    #nav-menu[aria-expanded="true"] :global(svg:first-child) { display:none; }
+    #main-links { order:3; flex-basis:100%; display:none; padding-block:0 1rem; }
+    #main-links a { display:block; padding:.65rem; }
+    nav:has([aria-expanded="true"]) #main-links { display:block; }
+  }
+</style>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#nav-menu')!;
+  const setMenu = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+  toggle.onclick = () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    setMenu(open);
+    if (open) document.querySelector<HTMLElement>('#main-links a')?.focus();
+  };
+  document.querySelector('#main-links')!.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+</script>

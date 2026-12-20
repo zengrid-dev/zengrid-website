@@ -11,10 +11,9 @@ import DemoPlayground from '../../../../components/docs/DemoPlayground.astro';
 
 ## Introduction
 
-An edit has a lifecycle: it **starts** (an editor opens on a cell), then **stops**
-— either **committing** the new value or **cancelling** back to the original.
-`@zengrid/core` wires the common triggers out of the box and lets you reshape
-them through the `editing` option on `GridOptions`:
+An edit has a lifecycle: it **starts** (an editor opens on a cell), then **stops** — either **committing**
+the new value or **cancelling** back to the original. `@zengrid/core` wires the common triggers out of the
+box and lets you reshape them through the `editing` option on `GridOptions`:
 
 ```ts
 const grid = new Zengrid(mount, {
@@ -28,8 +27,7 @@ const grid = new Zengrid(mount, {
 });
 ```
 
-Only `editable` columns with an `editor` ever open — everything below applies to
-those cells; read-only columns ignore all of it.
+Only `editable` columns with an `editor` open from the interactive triggers below — read-only columns ignore them. Programmatic `grid.editing.startEdit` is looser: it refuses only an explicit `editable: false`, and when `editor` isn't set it falls back to a default editor chosen by the cell's value type.
 
 ## Starting an edit
 
@@ -197,9 +195,6 @@ grid.on('edit:cancel', (e) => grid.say('edit:cancel — (' + e.cell.row + ',' + 
 
 ## Next
 
-- [Parsing Values](/features/editing/parsing-values/) — turn what the user types
-  into the value your data holds.
-- [Saving Values](/features/editing/saving-values/) — where the committed value
-  goes and how to intercept it.
-- [Provided Cell Editors](/features/editing/provided/text/) — the built-in
-  editors and their options.
+- [Parsing Values](/features/editing/parsing-values/) — turn what the user types into the value your data holds.
+- [Saving Values](/features/editing/saving-values/) — where the committed value goes and how to intercept it.
+- [Provided Cell Editors](/features/editing/provided/text/) — the built-in editors and their options.

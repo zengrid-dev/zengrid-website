@@ -1,0 +1,65 @@
+---
+import { DEMO_ROW_COUNT } from "../config/demo-grid";
+const ticks = Array.from({length: 101}, (_, i) => i);
+const labels = [1, 25_000, 50_000, 75_000, DEMO_ROW_COUNT];
+---
+<div class="scale">
+  <div class="track">
+    <svg class="mesh" viewBox="0 0 600 256" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="strand">
+          <stop stop-color="currentColor" stop-opacity="0" />
+          <stop offset=".13" stop-color="currentColor" stop-opacity=".62" />
+          <stop offset=".48" stop-color="currentColor" />
+          <stop offset=".84" stop-color="currentColor" />
+          <stop offset="1" stop-color="currentColor" stop-opacity=".1" />
+        </linearGradient>
+      </defs>
+      {Array.from({ length: 66 }, (_, i) => {
+        const t = i / 65;
+        return <path stroke="url(#strand)" stroke-width="1.15" opacity={.48 + t*.5}
+          d={`M0 ${132 + 63*t} C ${142 - t*12} ${-96 + t*340}, ${126 + t*132} ${395 - t*194}, ${303 + t*27} ${167 - t*59}
+             S ${502 - t*40} ${46 + t*255}, 600 ${78 + t*75}`} />;
+      })}
+    </svg>
+    <div class="ticks">{ticks.map(i => <i style={`height:${i % 25 === 0 ? 15 : i % 5 === 0 ? 10 : 5}px`} />)}</div>
+    <span class="position" aria-hidden="true"></span>
+    <input type="range" aria-label="Scroll to row" title="Drag to scroll through the grid" aria-controls="customers" min="1" max={DEMO_ROW_COUNT} value="1" id="row-scale" disabled />
+    <div class="labels" aria-hidden="true">{labels.map(n => <span>{n.toLocaleString("en-US")}</span>)}</div>
+  </div>
+</div>
+<style>
+  .scale { min-width:0; color:var(--plot); position:relative; }
+  svg { width:100%; height:auto; aspect-ratio:600/256; overflow:visible; }
+  .track { position:relative; margin:0 8px; }
+  .ticks, .labels { display:flex; justify-content:space-between; align-items:flex-end; }
+  .ticks { border-bottom:1px solid var(--border); }
+  i { width:1px; background:var(--border); }
+  i:nth-child(5n+1) { background:var(--faint); }
+  .labels { margin-top:9px; color:var(--faint); font:12px/1.2 var(--mono); }
+  .labels span { width:25%; text-align:center; }
+  .labels span:first-child, .labels span:last-child { width:12.5%; }
+  .labels span:first-child { text-align:left; }
+  .labels span:last-child { text-align:right; }
+  .position {
+    position:absolute; bottom:30px; height:0; left:var(--location, 0%);
+    border-left:1px dashed currentColor;
+    transition: height .2s ease-out;
+  }
+  .position::before {
+    content:""; width:15px; height:15px; position:absolute; left:-8px; bottom:-7px;
+    background:var(--plot); border-radius:50%; border:2px solid var(--bg);
+  }
+  .scale:is(:hover,:focus-within) .position { height:calc(100% - 40px); }
+  input {
+    position:absolute; width:calc(100% + 16px); left:-8px; height:100%; top:0;
+    appearance:none; background:transparent; cursor:ew-resize; margin:0;
+  }
+  input::-webkit-slider-thumb { appearance:none; background:transparent; width:16px; height:32px; }
+  input::-moz-range-thumb { background:transparent; width:16px; height:32px; border:none; }
+  @media(max-width: 760px) {
+    .mesh { height:clamp(80px, 24vw, 120px); }
+    .labels { font-size:11px; }
+    .ticks i:nth-child(even) { visibility:hidden; }
+  }
+</style>

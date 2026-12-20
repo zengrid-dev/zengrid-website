@@ -1,13 +1,20 @@
 ---
 title: Expressions
 description: Derive cell values with the formula engine.
+tier: enterprise
 ---
+
+import FeatureMeta from '../../../../components/docs/FeatureMeta.astro';
+
+<FeatureMeta tier="enterprise" />
 
 ## Introduction
 
-ZenGrid includes a formula engine for computing cell values from other values
-rather than storing them — totals, ratios, and other derived fields update as
-the underlying data changes.
+The formula engine is an **enterprise** feature: it ships in
+`@zengrid/enterprise` and requires a license. It computes cell values from other
+values rather than storing them — totals, ratios, and other derived fields
+update as the underlying data changes. Community builds have no formula
+capability.
 
 ## Next
 

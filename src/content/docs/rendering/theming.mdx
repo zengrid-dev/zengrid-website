@@ -1,0 +1,67 @@
+---
+title: Theming
+description: Set a grid theme, override individual colors and header typography, or supply CSS variables.
+tier: community
+---
+
+import FeatureMeta from '../../../components/docs/FeatureMeta.astro';
+import DemoPlayground from '../../../components/docs/DemoPlayground.astro';
+import { themeExamples } from '../../../components/docs/playground/theme-examples';
+
+<FeatureMeta tier="community" />
+
+Set `theme` when you create a grid. Each grid keeps its own colors, so you can
+show two themes side by side. Choose the form that fits your project.
+
+- A registered ID such as `'light'` or `'dark'` selects a complete theme.
+- A `ZenGridTheme` object supplies every token, including typography and spacing.
+- A base and a partial override let you change a few properties while keeping
+  the remaining defaults.
+
+## Try a theme
+
+Choose **Header style** and edit `fontWeight` or `letterSpacing`. In **CSS
+variables**, change the background color and select a cell. These examples
+keep their own theme when you switch the documentation between light and dark.
+
+<DemoPlayground variants={themeExamples} />
+
+## Update a running grid
+
+`grid.setTheme()` accepts a registered ID or a complete theme. Use
+`grid.updateTheme()` to merge a partial change into the current theme.
+`grid.resetTheme()` restores the default light theme.
+
+```ts
+grid.setTheme('dark')
+grid.updateTheme({ colors: { text: { link: '#8ab4f8' } } })
+```
+
+## CSS variables
+
+ZenGrid writes CSS variables on its container. To integrate your own design
+tokens, set the properties on that element after applying the theme.
+
+| Property | Controls |
+| --- | --- |
+| `--zg-bg-primary` | Cell background |
+| `--zg-bg-secondary` | Header background |
+| `--zg-bg-hover` | Hover background |
+| `--zg-bg-selected` | Selection fill |
+| `--zg-border-selected` | Selected border |
+| `--zg-border-color` | Grid lines |
+| `--zg-text-primary` | Cell text |
+| `--zg-font-family` and `--zg-font-size` | Body typography |
+
+Header text inherits the body settings by default. Customize
+`typography.header` or set `--zg-header-font-family`, `--zg-header-font-size`,
+`--zg-header-font-weight`, `--zg-header-text-transform`,
+`--zg-header-letter-spacing` and `--zg-header-color` individually.
+
+## Theme attributes
+
+Applying a theme sets `data-zg-theme` to the theme ID and toggles
+`.zg-theme-dark` on the container. By default ZenGrid also writes a
+`data-theme` attribute for backwards compatibility. If your app uses that
+attribute for its own styles, set `legacyThemeAttribute: false`. The
+namespaced attribute and dark class still work.

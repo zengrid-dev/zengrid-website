@@ -9,12 +9,12 @@
   type="button"
   aria-label="Switch to dark theme"
   aria-pressed="false"
-  class="inline-flex items-center gap-1.5 bg-surface border border-border text-ink px-3.5 py-2 rounded-full font-mono text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral"
+  class="inline-grid place-items-center size-10 rounded hover:bg-surface-2"
 >
-  <span data-icon-moon aria-hidden="true" class="inline-flex">
+  <span data-icon-moon aria-hidden="true">
     <svg
-      width="14"
-      height="14"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -25,10 +25,10 @@
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
     </svg>
   </span>
-  <span data-icon-sun aria-hidden="true" class="hidden inline-flex">
+  <span data-icon-sun aria-hidden="true" class="hidden">
     <svg
-      width="14"
-      height="14"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -42,19 +42,16 @@
       ></path>
     </svg>
   </span>
-  <span data-theme-label>Dark</span>
 </button>
 
 <script>
   const btn = document.getElementById("theme-toggle");
-  const label = btn?.querySelector<HTMLElement>("[data-theme-label]");
   const moon = btn?.querySelector<HTMLElement>("[data-icon-moon]");
   const sun = btn?.querySelector<HTMLElement>("[data-icon-sun]");
   const root = document.documentElement;
 
   const sync = () => {
     const dark = root.dataset.theme === "dark";
-    if (label) label.textContent = dark ? "Light" : "Dark";
     moon?.classList.toggle("hidden", dark);
     sun?.classList.toggle("hidden", !dark);
     btn?.setAttribute("aria-pressed", String(dark));

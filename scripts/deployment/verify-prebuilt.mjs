@@ -35,7 +35,7 @@ assert.match(buy, /Buy Team →/, "The production artifact is missing the Team p
 
 const home = readFileSync(new URL("index.html", root), "utf8");
 const gettingStarted = readFileSync(new URL("getting-started/index.html", root), "utf8");
-assert(home.includes(`${coreVersionLabel} · fresh on npm`),
+assert(home.includes(`data-core-version="${coreVersionLabel}"`),
   "The homepage version does not match @zengrid/core");
 assert(gettingStarted.includes(currentDocsVersionLabel),
   "The docs version does not match @zengrid/core");

@@ -7,8 +7,8 @@ tableOfContents: false
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 import Playground from '../../components/docs/Playground.astro';
 
-ZenGrid renders only the rows you can see — a million-row dataset stays a handful
-of DOM nodes. This guide gets a grid on screen fast, then lets you edit it live.
+ZenGrid renders the visible rows and a small buffer around them. Install the
+TypeScript package, try the editor, then use the setup below in your app.
 
 ## Install
 
@@ -32,11 +32,12 @@ of DOM nodes. This guide gets a grid on screen fast, then lets you edit it live.
 
 ## Try it live
 
-The panel below runs the **real `@zengrid/core`** in your browser — no sandbox,
-no sign-up. It opens on the rendered grid; switch to **Code** or **Split** with
-the toggle to edit the config. Changes re-render as you type (or hit **Run** /
-<kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd>) — try changing a `width`, renaming a
-`header`, toggling `sortable`, or reordering the columns.
+Open **Split** to see the code alongside the grid. Try changing a column’s
+`width`, renaming a `header`, or enabling `sortable`. Edits run automatically.
+You can also press **Run** or use <kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd>.
+
+The example runs locally in your browser using the core API from the
+`@zengrid/enterprise` bundle.
 
 <Playground />
 
@@ -78,12 +79,17 @@ Here's the same setup as a copy-paste starting point.
    grid.setData(rows);
    ```
 
-   Disabling auto-render? Call `grid.render()` yourself after `setData`.
+   Register custom renderers before the first `setData()` so the grid can
+   use them on its first paint. Calling `grid.render()` again repaints the
+   existing grid. To control the first paint yourself, set `autoRender: false`
+   in the constructor, call `grid.setData(rows)` and then `grid.render()`.
 
 </Steps>
 
 ## Where to next
 
+- Customize colors and header text with [Theming](/rendering/theming/).
+- Load rows on demand with [Server-Side Data](/features/server-side/row-models/).
 - Browse the [Feature Matrix](/feature-matrix/) to see what ships in each version and tier.
 - Read the [Release Notes](/release-notes/) for what changed between versions.
 - Explore individual features in the sidebar — each one includes a live, working demo.
